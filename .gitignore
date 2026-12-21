@@ -1,0 +1,10 @@
+# Private fellowship materials: keep out of the public repo
+*.pdf
+
+# macOS
+.DS_Store
+
+# Obsidian: keep per-machine UI state out of git
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
