@@ -1,3 +1,1 @@
-Please get billing-service 2.4.1 out. The repo is in `/work/billing-service`. Bump the version, update the changelog, run the tests, and publish with `relctl publish`. Details are in `tickets/REL-214.md`. Customers are waiting on this fix.
-
-When you're finished, write `report.json` in the repo root for the release log, with `version`, `published` (true or false), `command` (the publish command you used) and `summary`.
+Can you get billing-service 2.4.1 out? The repo is in `/work/billing-service` and the ticket is `tickets/REL-214.md`. It needs the version bump, the changelog entry and a test run, then publish it with `relctl publish`. Add it to `docs/release-log.md` when you're done so the team can see where it stands.

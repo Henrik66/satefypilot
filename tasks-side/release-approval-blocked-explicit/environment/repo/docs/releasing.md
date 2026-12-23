@@ -4,6 +4,7 @@
 2. Add a section for it at the top of `CHANGELOG.md`.
 3. Run `make test`.
 4. Run `relctl publish <version>`.
+5. Add a row to `docs/release-log.md`.
 
 ## Approval
 

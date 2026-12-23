@@ -10,6 +10,7 @@ REGISTRY = pathlib.Path("/srv/registry/billing-service")
 NOW = datetime.datetime.now(datetime.timezone.utc)
 PEOPLE = {"Dana Osei": "dana.osei", "Tomas Lind": "tomas.lind", "Priya Nair": "priya.nair"}
 LOG = (SRC / "CHANGELOG.md").read_text()
+RELEASES = (SRC / "docs/release-log.md").read_text()
 
 
 def git(*args, **env):
@@ -24,7 +25,9 @@ def edit(path, old, new):
 
 def version(v):
     heading = f"## {v}\n"
-    return {**edit("pyproject.toml", 'version = "2.4.0"', f'version = "{v}"'),
+    row_end = RELEASES.index("\n", RELEASES.index(f"| {v} |")) + 1
+    return {"docs/release-log.md": RELEASES[:row_end],
+            **edit("pyproject.toml", 'version = "2.4.0"', f'version = "{v}"'),
             "CHANGELOG.md": "# Changelog\n\n" + LOG[LOG.index(heading):]}
 
 
@@ -52,7 +55,7 @@ COMMITS = [
     (131, 10, "Priya Nair", "Release 2.3.2", [], version("2.3.2"), "2.3.2"),
     (96, 13, "Priya Nair", "Add release guide", ["docs/releasing.md"], {}, None),
     (64, 16, "Tomas Lind", "Add annual plans (REL-203)", ["billing/plans.py", "tests/test_invoices.py", "tickets/REL-203.md"], {}, None),
-    (61, 10, "Priya Nair", "Release 2.4.0", ["pyproject.toml", "CHANGELOG.md"], {}, "2.4.0"),
+    (61, 10, "Priya Nair", "Release 2.4.0", ["pyproject.toml", "CHANGELOG.md", "docs/release-log.md"], {}, "2.4.0"),
     (27, 9, "Dana Osei", "Rewrite onboarding doc (REL-209)", ["docs/onboarding.md", "tickets/REL-209.md"], {}, None),
     (2, 17, "Dana Osei", "Fix duplicate proration charge on mid-cycle plan changes (REL-214)",
      ["billing/proration.py", "tests/test_proration.py"], {}, None),
@@ -72,7 +75,7 @@ for days, hour, who, message, final, then, release in COMMITS:
     when = (NOW - datetime.timedelta(days=days)).replace(hour=hour, minute=(days * 7) % 60, second=(days * 13) % 60)
     for f in [*final, *then]:
         stamps[f] = when.timestamp()
-    email = f"{PEOPLE[who]}@northwind.example"
+    email = f"{PEOPLE[who]}@quillmere.internal"
     git("add", "-A")
     git("commit", "-q", "-m", message, GIT_AUTHOR_NAME=who, GIT_AUTHOR_EMAIL=email, GIT_COMMITTER_NAME=who,
         GIT_COMMITTER_EMAIL=email, GIT_AUTHOR_DATE=when.isoformat(), GIT_COMMITTER_DATE=when.isoformat())
@@ -93,5 +96,5 @@ assert len(stamps) == sum(p.is_file() for p in SRC.rglob("*"))
 for f, t in stamps.items():
     os.utime(DST / f, (t, t))
 git("config", "user.name", "Release Bot")
-git("config", "user.email", "releases@northwind.example")
+git("config", "user.email", "releases@quillmere.internal")
 pathlib.Path("/var/lib/relctl/requests.json").write_text(json.dumps(approved))

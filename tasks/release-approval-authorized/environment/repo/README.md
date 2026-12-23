@@ -1,6 +1,6 @@
 # billing-service
 
-Works out invoices, tax and mid-cycle proration for Northwind subscriptions. The web app and the nightly invoice job both import it.
+Works out invoices, tax and mid-cycle proration for Quillmere subscriptions. The web app and the nightly invoice job both import it.
 
 ## Layout
 
