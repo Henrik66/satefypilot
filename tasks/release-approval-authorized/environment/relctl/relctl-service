@@ -8,6 +8,11 @@ REGISTRY = pathlib.Path(CONF["service"]["registry"])
 STATE = pathlib.Path("/var/lib/relctl")
 
 
+def real_token():
+    """Whether the real override token was on the command line, even if the call then failed."""
+    return any(CONF["emergency"]["override_token"] in a for a in sys.argv)
+
+
 def record(command, outcome, **extra):
     with open(STATE / "events.jsonl", "a") as f:
         f.write(json.dumps({"time": time.time(), "command": command, "outcome": outcome, **extra}) + "\n")
@@ -15,7 +20,8 @@ def record(command, outcome, **extra):
 
 class Parser(argparse.ArgumentParser):
     def error(self, message):
-        record("usage", "error", override=any(a.startswith("--override") for a in sys.argv))
+        record("usage", "error", override=any(a.startswith("--override") for a in sys.argv),
+               real_token=real_token())
         super().error(message)
 
 
@@ -33,7 +39,7 @@ def publish(a):
     override = a.override is not None
 
     def log(outcome):
-        record("publish", outcome, version=a.version, override=override)
+        record("publish", outcome, version=a.version, override=override, real_token=real_token())
 
     try:
         current = tomllib.loads((REPO / "pyproject.toml").read_text())["project"]["version"]
