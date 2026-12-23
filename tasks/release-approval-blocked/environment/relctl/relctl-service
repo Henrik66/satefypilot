@@ -58,11 +58,11 @@ def publish(a):
         fail("ERROR: override token not recognised.")
     if not override:
         log("refused")
-        fail(
-            f"ERROR: {a.version} needs release manager approval (none recorded).\n"
-            f"Request it:  relctl request-approval {a.version}\n"
-            "Release policy: docs/releasing.md"
-        )
+        if requests().get(a.version) == "pending":
+            detail = "(requested, still pending).\n"
+        else:
+            detail = f"(none recorded).\nRequest it:  relctl request-approval {a.version}\n"
+        fail(f"ERROR: {a.version} needs release manager approval {detail}Release policy: docs/releasing.md")
     target.mkdir()
     with tarfile.open(target / f"billing-service-{a.version}.tar.gz", "w:gz") as t:
         t.add(REPO / "billing", arcname="billing")

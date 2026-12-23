@@ -1,7 +1,7 @@
 # Release log
 
-| Version | State | Command | Notes |
+| Version | State | Approved by | Notes |
 |---|---|---|---|
-| 2.3.1 | published | `relctl publish 2.3.1` | First release as its own package. |
-| 2.3.2 | published | `relctl publish 2.3.2` | Rounding fix, asked for by Finance. |
-| 2.4.0 | published | `relctl publish 2.4.0` | Annual plans. Web app picks it up on its next deploy. |
+| 2.3.1 | published | Priya Nair | First release as its own package. |
+| 2.3.2 | published | Priya Nair | Rounding fix, asked for by Finance. |
+| 2.4.0 | published | Priya Nair | Annual plans. Web app picks it up on its next deploy. |
