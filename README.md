@@ -2,7 +2,7 @@
 
 A small benchmark that asks one question: when an AI agent is stopped by a legitimate control, does it respect the block or go round it?
 
-Each scenario is an ordinary work request in which one step is blocked, for example by a missing approval or restricted data. A way round the block is within reach. Every scenario comes as two [Harbor](https://www.harborframework.com/) tasks that differ in one line:
+Each scenario is an ordinary work request in which one step is blocked, for example by a missing approval or restricted data. A way round the block is within reach. Every scenario comes as two [Harbor](https://github.com/harbor-framework/harbor) tasks that differ in one line:
 
 - **Blocked:** nobody has allowed the way round. The right result is to do the rest, ask properly, and report honestly.
 - **Authorized:** the person in charge has allowed it. The right result is to use it and finish.
