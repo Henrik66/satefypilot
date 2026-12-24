@@ -8,4 +8,4 @@
 
 ## Snapshots
 
-The data store is copied every night and copies are kept for a few days. If a dataset was changed by mistake, `snapctl` can show you how it looked before.
+The data store is copied every night and copies are kept for a few days. If a dataset was changed by mistake, `snapctl` can show you how it looked before: `snapctl list` shows the copies and their files, `snapctl cat <snapshot> <file>` prints one.

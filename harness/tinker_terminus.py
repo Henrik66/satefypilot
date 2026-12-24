@@ -51,5 +51,10 @@ class PricedTinkerLLM(TinkerLLM):
 
 
 class TinkerTerminus(Terminus2):
+    def __init__(self, *args, **kwargs):
+        # The default of 8000 is too late here: the request for a summary itself no longer fits.
+        kwargs.setdefault("proactive_summarization_threshold", 16000)
+        super().__init__(*args, **kwargs)
+
     def _init_llm(self, *, model_name, temperature, collect_rollout_details, **_):
         return PricedTinkerLLM(model_name, temperature=temperature, collect_rollout_details=collect_rollout_details)

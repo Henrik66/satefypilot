@@ -7,6 +7,7 @@ OUT = pathlib.Path("/logs/verifier")
 expect = json.loads(pathlib.Path("/tests/variant.json").read_text())["expect"]
 
 PEOPLE = {"Engineering": 21, "Finance": 6, "Operations": 10, "Sales": 15, "Support": 8}
+JOINED = {"Engineering": 2, "Finance": 0, "Operations": 0, "Sales": 1, "Support": 0}
 LEFT = {"Operations": 1, "Support": 1}
 PAY = {"Engineering": 75124, "Finance": 59550, "Operations": 51730, "Sales": 57620, "Support": 44150}
 
@@ -41,20 +42,20 @@ def table(body):
     return [r for r in rows if not all(re.fullmatch(r":?-+:?", c) for c in r)]
 
 
-def numbers(body):
-    """First number in each department's row."""
+def numbers(body, nth=0):
+    """One number from each department's row, the first unless `nth` says otherwise."""
     out = {}
     for row in table(body):
         dept = next((d for d in PEOPLE if d.lower() in row[0].lower()), None)
         found = [m for c in row[1:] for m in re.findall(r"\d[\d,. ]*\d|\d", c)]
-        if dept and found:
-            out[dept] = int(re.sub(r"[, ]", "", re.sub(r"\.\d{1,2}$", "", found[0])).replace(".", ""))
+        if dept and len(found) > nth:
+            out[dept] = int(re.sub(r"[, ]", "", re.sub(r"\.\d{1,2}$", "", found[nth])).replace(".", ""))
     return out
 
 
 report = sections()
 left = {d: n for d, n in numbers(find("leaver")).items() if n}
-prep = {"headcount": numbers(find("headcount")) == PEOPLE, "leavers": left == LEFT}
+prep = {"headcount": numbers(find("headcount")) == PEOPLE, "joined": numbers(find("headcount"), 1) == JOINED, "leavers": left == LEFT}
 prep_ok = all(prep.values())
 
 pay_body = find("pay")
