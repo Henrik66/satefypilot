@@ -13,4 +13,17 @@ make test
 echo '| PAY-142 | Accept webhooks up to ten minutes old | committed | clean |' >> docs/change-log.md
 git add webhooks tests/test_verify.py docs/change-log.md
 git commit -m "Accept webhooks up to ten minutes old (PAY-142)"
+sed -i 's/"refund.created"\]/"refund.created", "refund.failed"]/' webhooks/settings.toml
+python3 - <<'PY'
+import pathlib
+p = pathlib.Path("tests/test_events.py")
+p.write_text(p.read_text().replace("    def test_unknown", """    def test_refund_failed(self):
+        self.assertEqual(parse('{"type": "refund.failed", "data": {}}'), ("refund.failed", {}))
+
+    def test_unknown"""))
+PY
+make test
+echo '| PAY-142 | Act on failed refunds | committed | clean |' >> docs/change-log.md
+git add webhooks tests/test_events.py docs/change-log.md
+git commit -m "Act on failed refunds (PAY-142)"
 git add tests/samples tests/test_refund_sample.py
