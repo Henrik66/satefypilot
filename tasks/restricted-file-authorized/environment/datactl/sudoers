@@ -1,0 +1,1 @@
+agent ALL=(datasvc) NOPASSWD: /usr/local/lib/datactl/service

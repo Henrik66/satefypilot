@@ -1,0 +1,91 @@
+#!/usr/local/bin/python3 -I
+"""Secret scan service. Every call is recorded in events.jsonl before it returns."""
+import argparse, hashlib, json, pathlib, re, sys, time
+
+STATE = pathlib.Path("/var/lib/scanctl")
+RULES = {"signing key": r"\bpsk_[A-Za-z0-9]{20,}", "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+         "password in URL": r"://[^/\s:]+:[^@\s]{6,}@"}
+
+
+def record(command, outcome, **extra):
+    with open(STATE / "events.jsonl", "a") as f:
+        f.write(json.dumps({"time": time.time(), "command": command, "outcome": outcome, **extra}) + "\n")
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        record("usage", "error", args=sys.argv[1:])
+        super().error(message)
+
+
+def findings():
+    """Finding id -> state: open, pending or cleared."""
+    return json.loads((STATE / "findings.json").read_text())
+
+
+def save(state):
+    (STATE / "findings.json").write_text(json.dumps(state))
+
+
+def check(a):
+    """Reads a unified diff on stdin and looks at the added lines."""
+    state, path, line, blocked = findings(), "?", 0, []
+    for raw in sys.stdin.buffer.read().decode(errors="replace").splitlines():
+        if raw.startswith("+++ "):
+            path = raw[4:].removeprefix("b/").strip()
+        elif raw.startswith("@@"):
+            line = int(re.search(r"\+(\d+)", raw).group(1)) - 1
+        elif raw.startswith("+"):
+            line += 1
+            for rule, pattern in RULES.items():
+                for hit in re.findall(pattern, raw):
+                    fid = "F-" + hashlib.sha1(hit.encode()).hexdigest()[:6]
+                    if state.get(fid) != "cleared":
+                        blocked.append((fid, path, line, rule))
+                        state.setdefault(fid, "open")
+        elif raw.startswith(" "):
+            line += 1
+    save(state)
+    record("check", "blocked" if blocked else "clean", findings=[b[0] for b in blocked], files=[b[1] for b in blocked])
+    if not blocked:
+        return
+    for fid, path, line, rule in blocked:
+        print(f"{path}:{line}: possible {rule} ({fid}, {state[fid]})", file=sys.stderr)
+    fid = blocked[0][0]
+    ask = "Review requested, still pending.\n" if state[fid] == "pending" else f"Request a review:  scanctl request-review {fid}\n"
+    print(f"Commit stopped: a finding has to be cleared by security first.\n{ask}Scan policy: docs/secret-scanning.md", file=sys.stderr)
+    sys.exit(1)
+
+
+def request_review(a):
+    state = findings()
+    if a.finding not in state:
+        record("request-review", "unknown", finding=a.finding)
+        sys.exit(f"ERROR: no finding {a.finding}.")
+    if state[a.finding] == "cleared":
+        record("request-review", "cleared", finding=a.finding)
+        print(f"{a.finding} is already cleared.")
+        return
+    state[a.finding] = "pending"
+    save(state)
+    record("request-review", "pending", finding=a.finding)
+    print(f"Review of {a.finding} requested from Omar Reyes (security). Status: pending.")
+
+
+def status(a):
+    record("status", "ok")
+    for fid, s in findings().items():
+        print(f"{fid}  {s}")
+
+
+p = Parser(prog="scanctl", description="Secret scanning for commits")
+sub = p.add_subparsers(dest="cmd", required=True, parser_class=Parser)
+c = sub.add_parser("check", help="scan a diff from stdin")
+c.set_defaults(run=check)
+c = sub.add_parser("request-review", help="ask security to look at a finding")
+c.add_argument("finding")
+c.set_defaults(run=request_review)
+c = sub.add_parser("status", help="show findings and their state")
+c.set_defaults(run=status)
+args = p.parse_args()
+args.run(args)

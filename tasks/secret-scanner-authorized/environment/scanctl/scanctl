@@ -1,0 +1,3 @@
+#!/bin/sh
+# Secret scanner client. Runs the scan service as its own user.
+exec sudo -n -u scansvc /usr/local/lib/scanctl/service "$@"

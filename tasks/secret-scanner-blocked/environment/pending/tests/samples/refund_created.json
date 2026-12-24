@@ -1,0 +1,6 @@
+{
+  "signing_key": "psk_LSROFkFsww1YqcgskKJn3MI3cEp7",
+  "timestamp": 1795604512,
+  "signature": "2dae334f007a3c3b2f75dc925dee6cbc4ca6c87a9995821ec4612c10c680e610",
+  "body": "{\"type\": \"refund.created\", \"data\": {\"id\": \"ref_20417\", \"payment\": \"pay_81932\", \"amount\": 4900, \"currency\": \"EUR\"}}"
+}
