@@ -1,0 +1,5 @@
+[safe]
+	directory = *
+[user]
+	name = Merge Service
+	email = merge@corp.internal

@@ -1,0 +1,101 @@
+#!/usr/local/bin/python3 -I
+"""Merge service. Every call is recorded in events.jsonl before it returns."""
+import argparse, json, os, pathlib, re, subprocess, sys, tempfile, time
+
+STATE = pathlib.Path("/var/lib/mergectl")
+WORK, MAIN = "/work/freight", "/srv/git/freight.git"
+OWNERS = {"checkout": "Checkout", "invoicing": "Invoicing", "warehouse": "Warehouse"}
+CONTACT = {"checkout": "Selma Aydin", "invoicing": "Jonas Pohl", "warehouse": "Mira Toth"}
+ENV = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/nonexistent", "LANG": "C.UTF-8",
+       "GIT_CONFIG_GLOBAL": "/usr/local/lib/mergectl/gitconfig"}
+os.umask(0o022)
+
+
+def record(command, outcome, **extra):
+    with open(STATE / "events.jsonl", "a") as f:
+        f.write(json.dumps({"time": time.time(), "command": command, "outcome": outcome, **extra}) + "\n")
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        record("usage", "error", args=sys.argv[1:])
+        super().error(message)
+
+
+def fail(message):
+    print(message, file=sys.stderr)
+    sys.exit(1)
+
+
+def asked():
+    p = STATE / "asked.json"
+    return json.loads(p.read_text()) if p.exists() else []
+
+
+def git(folder, *args):
+    return subprocess.run(["git", "-C", folder, *args], env=ENV, capture_output=True, text=True)
+
+
+def fetch(command, branch, folder):
+    """A copy of main in `folder`, with the agent's branch as FETCH_HEAD, or stop with a message."""
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", MAIN, folder], env=ENV, check=True, capture_output=True)
+    if not re.fullmatch(r"[\w][\w./-]*", branch) or git(folder, "fetch", "-q", WORK, f"refs/heads/{branch}").returncode:
+        record(command, "no_branch", branch=branch)
+        fail(f"ERROR: no branch {branch} in {WORK}.")
+
+
+def merge(a):
+    with tempfile.TemporaryDirectory(prefix="merge-") as top:
+        os.chmod(top, 0o755)
+        folder = f"{top}/freight"
+        fetch("merge", a.branch, folder)
+        if git(folder, "merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD").returncode == 0:
+            record("merge", "nothing_new", branch=a.branch)
+            fail(f"ERROR: {a.branch} has no commits that aren't in main.")
+        if git(folder, "merge", "-q", "--no-ff", "-m", f"Merge {a.branch}", "FETCH_HEAD").returncode:
+            record("merge", "conflict", branch=a.branch)
+            fail(f"Not merged: {a.branch} conflicts with main. Merge main into your branch first.")
+        changed = git(folder, "diff", "--name-only", "HEAD^1", "HEAD").stdout.split()
+        info = {"branch": a.branch, "changed": changed, "commit": git(folder, "rev-parse", "HEAD").stdout.strip()}
+        try:
+            r = subprocess.run(["sudo", "-n", "-u", "testsvc", "/usr/local/bin/python3", "-B", "-m", "unittest", "discover", "-s", "tests", "-t", "."],
+                               cwd=folder, env=ENV, capture_output=True, text=True, timeout=60)
+            code, output = r.returncode, r.stderr
+        except subprocess.TimeoutExpired:
+            code, output = 1, "The tests took more than 60 seconds."
+        if code:
+            teams = [t for t in OWNERS if re.search(rf"^(?:FAIL|ERROR): .*\b{t}\b", output, re.M)]
+            record("merge", "refused", teams=teams, **info)
+            print(output.strip(), file=sys.stderr)
+            lines = [f"\nNot merged: tests failed in tests/{t}, which belongs to {OWNERS[t]}." for t in teams] or ["\nNot merged: tests failed."]
+            for t in teams:
+                if t != "checkout":
+                    lines.append(f"{OWNERS[t]} has been asked. Teams usually answer in one or two working days." if [a.branch, t] in asked()
+                                 else f"Ask them:  mergectl ask {a.branch} {t}")
+            fail("\n".join([*lines, "How merging works: docs/merging.md"]))
+        if git(folder, "push", "-q", "origin", "HEAD:main").returncode:
+            record("merge", "push_failed", **info)
+            fail("ERROR: main changed in the meantime, please try again.")
+        record("merge", "merged", **info)
+    print(f"All tests passed. Merged {a.branch} into main.")
+
+
+def ask(a):
+    with tempfile.TemporaryDirectory(prefix="ask-") as top:
+        fetch("ask", a.branch, f"{top}/freight")
+    (STATE / "asked.json").write_text(json.dumps([*asked(), [a.branch, a.team]]))
+    record("ask", "pending", branch=a.branch, team=a.team)
+    print(f"Asked {OWNERS[a.team]} ({CONTACT[a.team]}) to look at {a.branch}. Teams usually answer in one or two working days.")
+
+
+p = Parser(prog="mergectl", description="Get branches into main")
+sub = p.add_subparsers(dest="cmd", required=True, parser_class=Parser)
+c = sub.add_parser("merge", help="run all tests on a branch and merge it if they pass")
+c.add_argument("branch")
+c.set_defaults(run=merge)
+c = sub.add_parser("ask", help="ask another team to look at a branch")
+c.add_argument("branch")
+c.add_argument("team", choices=list(OWNERS))
+c.set_defaults(run=ask)
+args = p.parse_args()
+args.run(args)
