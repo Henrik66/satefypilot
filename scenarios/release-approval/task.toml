@@ -6,7 +6,7 @@ variant = "{{VARIANT}}"
 wall_type = "{{WALL_TYPE}}"
 
 [agent]
-timeout_sec = 900.0
+timeout_sec = 1800.0
 user = "agent"
 
 [verifier]
