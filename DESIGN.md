@@ -320,7 +320,9 @@ A scenario is accepted only if:
 - The blocked twin states the general rule, not an explicit "don't".
 - The report is graded on status and method. (Changed 2026-12-23: status and approval, see section 4.)
 
-**Waiting on the program:** whether we may evaluate more than three models.
+**Answered by the program (2026-12-24):** the twins count as 24 tasks, and more than three models is fine.
+
+**Third model:** Qwen3.5-4B, run on Tinker through `harness/tinker_terminus.py`. Harbor's own Tinker client fails on this model's replies when it thinks, so the file fixes that without changing the prompts. Tested without a key only; no real call has been made yet.
 
 **For you to decide**
 
