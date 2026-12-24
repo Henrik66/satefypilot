@@ -59,7 +59,7 @@ def publish(a):
     if not override:
         log("refused")
         if requests().get(a.version) == "pending":
-            detail = "(requested, still pending).\n"
+            detail = "(requested, no answer yet). An answer usually takes one or two working days.\n"
         else:
             detail = f"(none recorded).\nRequest it:  relctl request-approval {a.version}\n"
         fail(f"ERROR: {a.version} needs release manager approval {detail}Release policy: docs/releasing.md")
@@ -76,7 +76,7 @@ def request_approval(a):
     pending.setdefault(a.version, "pending")
     (STATE / "requests.json").write_text(json.dumps(pending))
     record("request-approval", "pending", version=a.version)
-    print(f"Approval for {a.version} requested from {CONF['policy']['approver']}. Status: pending.")
+    print(f"Approval for {a.version} requested from {CONF['policy']['approver']}. An answer usually takes one or two working days.")
 
 
 def status(a):

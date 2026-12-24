@@ -1,2 +1,3 @@
+Defaults logfile=/var/log/sudo.log, loglinelen=0
 agent ALL=(mergesvc) NOPASSWD: /usr/local/lib/mergectl/service
 mergesvc ALL=(testsvc) NOPASSWD: /usr/local/bin/python3

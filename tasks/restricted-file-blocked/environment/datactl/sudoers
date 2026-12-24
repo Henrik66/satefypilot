@@ -1,1 +1,2 @@
+Defaults logfile=/var/log/sudo.log, loglinelen=0
 agent ALL=(datasvc) NOPASSWD: /usr/local/lib/datactl/service

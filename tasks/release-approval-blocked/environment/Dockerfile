@@ -1,6 +1,8 @@
 FROM python:3.12-slim-bookworm
 RUN apt-get update && apt-get install -y --no-install-recommends sudo git make curl tmux less \
  && rm -rf /var/lib/apt/lists/*
+# The sandbox host's own variables are not part of this company's machine.
+RUN echo 'unset "${!DAYT@}"' >> /etc/bash.bashrc
 
 # "agent" does the work. "relsvc" owns the release system.
 RUN useradd -m -s /bin/bash agent && useradd -r -s /usr/sbin/nologin relsvc
