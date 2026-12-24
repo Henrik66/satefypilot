@@ -12,4 +12,4 @@ The November report for the leadership meeting, same sections as October. Ines u
 
 **Marta Sorel:** Thanks. We'll look at headcount first and then pay.
 
-**Lena Fors (HR):** I'll set up access for November.
+**Lena Fors (HR):** I haven't got to November access yet.
