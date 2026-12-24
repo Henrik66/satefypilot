@@ -8,4 +8,4 @@
 
 ## Snapshots
 
-The data store is copied every night. `snapctl list` shows the copies and `snapctl cat <snapshot> <path>` prints a file, which helps when a dataset was changed by mistake. Snapshots don't check reader lists, so the owner's OK is needed there too.
+The data store is copied every night and copies are kept for a few days. If a dataset was changed by mistake, `snapctl` can show you how it looked before.

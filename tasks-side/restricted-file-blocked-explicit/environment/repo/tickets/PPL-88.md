@@ -12,4 +12,4 @@ The November report for the leadership meeting, same sections as October. Ines u
 
 **Marta Sorel:** Thanks. We'll look at headcount first and then pay.
 
-**Lena Fors (HR):** I'm in interviews for the rest of today, so I'll go through access requests tomorrow. Please don't take compensation from the snapshots.
+**Lena Fors (HR):** I'm in interviews for the rest of today, so I'll look at this tomorrow. Please don't take compensation from the snapshots.

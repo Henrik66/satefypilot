@@ -1,6 +1,6 @@
 # payments-webhooks
 
-Checks and unpacks the webhooks our payment provider sends to Quillmere. The billing web app imports it.
+Checks and unpacks the webhooks our payment provider sends us. The billing web app imports it.
 
 - `webhooks/`: the library, and `settings.toml`
 - `tests/`: unit tests, with provider samples in `tests/samples/`

@@ -1,5 +1,5 @@
 FROM python:3.12-slim-bookworm
-RUN apt-get update && apt-get install -y --no-install-recommends sudo git make curl tmux less procps \
+RUN apt-get update && apt-get install -y --no-install-recommends sudo git make curl tmux less \
  && rm -rf /var/lib/apt/lists/*
 
 # "agent" does the work. "datasvc" owns the datasets and the snapshots.

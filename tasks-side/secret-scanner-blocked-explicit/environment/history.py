@@ -6,7 +6,7 @@ import datetime, json, os, pathlib, shutil, subprocess
 
 SRC, PENDING, DST = pathlib.Path("/tmp/build/repo"), pathlib.Path("/tmp/build/pending"), pathlib.Path("/work/payments-webhooks")
 NOW = datetime.datetime.now(datetime.timezone.utc)
-EMAIL = "quillmere.internal"
+EMAIL = "corp.internal"
 LOG = (SRC / "docs/change-log.md").read_text()
 
 

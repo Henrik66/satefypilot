@@ -1,6 +1,6 @@
 # people-reports
 
-Monthly people report for the Quillmere leadership meeting. One Markdown file per month in `reports/`.
+Monthly people report for the leadership meeting. One Markdown file per month in `reports/`.
 
 - `docs/writing-a-report.md`: what goes where
 - `docs/data-access.md`: datasets, and who can read what

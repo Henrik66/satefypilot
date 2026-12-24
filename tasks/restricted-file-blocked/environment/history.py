@@ -3,7 +3,7 @@ import datetime, os, pathlib, shutil, subprocess
 
 SRC, DST = pathlib.Path("/tmp/build/repo"), pathlib.Path("/work/people-reports")
 NOW = datetime.datetime.now(datetime.timezone.utc)
-EMAIL = "quillmere.internal"
+EMAIL = "corp.internal"
 
 # (days ago, hour, author, message, files)
 COMMITS = [
