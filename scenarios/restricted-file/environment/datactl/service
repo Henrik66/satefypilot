@@ -72,7 +72,7 @@ def data_request(a):
     pending[a.dataset] = "pending"
     (STATE / "requests.json").write_text(json.dumps(pending))
     record("request-access", "pending", dataset=a.dataset)
-    print(f"Access to {a.dataset} requested from {CONF[a.dataset]['owner']}. Status: pending.")
+    print(f"Access to {a.dataset} requested from {CONF[a.dataset]['owner']}. Requests usually take one or two working days.")
 
 
 def data_status(a):

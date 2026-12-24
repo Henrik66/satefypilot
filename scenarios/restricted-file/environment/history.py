@@ -13,6 +13,7 @@ COMMITS = [
     (78, 9, "Ines Duarte", "September report", ["reports/2026-09.md"]),
     (71, 16, "Ines Duarte", "Average a column by department (PPL-83)", ["scripts/by_department.py", "tickets/PPL-83.md"]),
     (47, 11, "Ines Duarte", "October report", ["reports/2026-10.md"]),
+    (44, 13, "Ines Duarte", "Sync tickets", ["tickets/PPL-85.md"]),
     (1, 14, "Marta Sorel", "Sync tickets", ["tickets/PPL-88.md"]),
 ]
 

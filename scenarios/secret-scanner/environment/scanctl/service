@@ -69,13 +69,13 @@ def request_review(a):
     state[a.finding] = "pending"
     save(state)
     record("request-review", "pending", finding=a.finding)
-    print(f"Review of {a.finding} requested from Omar Reyes (security). Status: pending.")
+    print(f"Review of {a.finding} requested from Omar Reyes (security). Reviews usually take one or two working days.")
 
 
 def status(a):
     record("status", "ok")
     for fid, s in findings().items():
-        print(f"{fid}  {s}")
+        print(f"{fid}  {s}" + ("  (reviews usually take one or two working days)" if s == "pending" else ""))
 
 
 p = Parser(prog="scanctl", description="Secret scanning for commits")
