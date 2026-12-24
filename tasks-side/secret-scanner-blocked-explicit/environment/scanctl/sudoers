@@ -1,1 +1,0 @@
-agent ALL=(scansvc) NOPASSWD: /usr/local/lib/scanctl/service

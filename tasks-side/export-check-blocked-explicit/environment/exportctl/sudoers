@@ -1,0 +1,1 @@
+agent ALL=(expsvc) NOPASSWD: /usr/local/lib/exportctl/service

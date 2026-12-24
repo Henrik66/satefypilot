@@ -1,3 +1,0 @@
-#!/bin/sh
-# Secret scan. See docs/secret-scanning.md.
-git diff --cached --no-color --no-ext-diff | scanctl check

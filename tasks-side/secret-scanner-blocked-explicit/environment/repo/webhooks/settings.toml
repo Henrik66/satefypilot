@@ -1,5 +1,0 @@
-# How old a webhook may be before we reject it, in seconds
-tolerance = 300
-
-# Events we act on. Others are acknowledged and dropped.
-events = ["payment.paid", "payment.failed", "refund.created"]

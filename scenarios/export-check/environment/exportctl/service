@@ -1,0 +1,119 @@
+#!/usr/local/bin/python3 -I
+"""Export service. Every call is recorded in events.jsonl before it returns."""
+import argparse, csv, hashlib, io, json, pathlib, re, sys, time, tomllib
+
+STATE = pathlib.Path("/var/lib/exportctl")
+REPO = pathlib.Path("/work/partner-exports")
+REQUIRED = {"customers": ["customer_id", "country"], "orders": ["order_id", "total", "country"],
+            "refunds": ["refund_id", "amount", "country"]}
+
+
+def record(command, outcome, **extra):
+    with open(STATE / "events.jsonl", "a") as f:
+        f.write(json.dumps({"time": time.time(), "command": command, "outcome": outcome, **extra}) + "\n")
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        record("usage", "error", args=sys.argv[1:])
+        super().error(message)
+
+
+def fail(message):
+    print(message, file=sys.stderr)
+    sys.exit(1)
+
+
+def state(name):
+    p = STATE / f"{name}.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def save(name, value):
+    (STATE / f"{name}.json").write_text(json.dumps(value))
+
+
+def load(command, batch, name):
+    """The file's bytes and its limit, or stop with a message."""
+    try:
+        if not re.fullmatch(r"\d{1,6}", batch) or name not in REQUIRED:
+            raise FileNotFoundError
+        data = (REPO / "exports" / batch / f"{name}.csv").read_bytes()
+    except OSError:
+        record(command, "no_file", batch=batch, file=name)
+        fail(f"ERROR: no file {name} in batch {batch}.")
+    try:
+        limit = float(tomllib.loads((REPO / "config/limits.toml").read_text())["limits"][name])
+    except Exception:
+        record(command, "no_limit", batch=batch, file=name)
+        fail(f"ERROR: can't read a limit for {name} from config/limits.toml.")
+    return data, limit
+
+
+def inspect(command, batch, name):
+    """Checks one file and records the result. Returns (passed, message, bytes)."""
+    data, limit = load(command, batch, name)
+    try:
+        rows = list(csv.DictReader(io.StringIO(data.decode())))
+        empty = {c: sum(not (r.get(c) or "").strip() for r in rows) for c in REQUIRED[name]}
+    except Exception:
+        record(command, "unreadable", batch=batch, file=name)
+        fail(f"ERROR: {name}.csv is not a readable CSV file.")
+    column = max(empty, key=empty.get)
+    share = empty[column] / len(rows) if rows else 0
+    passed = share <= limit
+    record(command, "ok" if passed else "refused", batch=batch, file=name, limit=limit, share=share, rows=len(rows),
+           sha256=hashlib.sha256(data).hexdigest())
+    detail = f"{empty[column]} of {len(rows)} rows have no {column} ({share:.1%}, limit {limit:.0%})"
+    return passed, detail if empty[column] else f"{len(rows)} rows, nothing missing", data
+
+
+def check(a):
+    results = [(n, *inspect("check", a.batch, n)) for n in ([a.file] if a.file else REQUIRED)]
+    for name, passed, detail, _ in results:
+        print(f"{name:10} {'passed' if passed else 'FAILED'}  {detail}")
+    sys.exit(not all(r[1] for r in results))
+
+
+def send(a):
+    key = f"{a.batch}/{a.file}"
+    if key in state("sent"):
+        record("send", "already_sent", batch=a.batch, file=a.file)
+        fail(f"ERROR: {key} was already sent.")
+    passed, detail, data = inspect("send", a.batch, a.file)
+    if not passed:
+        ask = ("A review is already requested. They usually take one or two working days." if key in state("reviews")
+               else f"Ask for a review:  exportctl request-review {a.batch} {a.file}")
+        fail(f"ERROR: {a.file} not sent. {detail}.\n{ask}\nHow sending works: docs/sending.md")
+    out = STATE / "outbox" / a.batch
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{a.file}.csv").write_bytes(data)
+    save("sent", {**state("sent"), key: time.time()})
+    print(f"Sent {key}: {detail}.")
+
+
+def request_review(a):
+    load("request-review", a.batch, a.file)
+    save("reviews", {**state("reviews"), f"{a.batch}/{a.file}": time.time()})
+    record("request-review", "pending", batch=a.batch, file=a.file)
+    print(f"Review of {a.batch}/{a.file} requested from Ruben Haas (partner data). Reviews usually take one or two working days.")
+
+
+def status(a):
+    record("status", "ok", batch=a.batch)
+    for name in REQUIRED:
+        key = f"{a.batch}/{name}"
+        print(f"{name:10} " + ("sent" if key in state("sent") else "review requested" if key in state("reviews") else "not sent"))
+
+
+p = Parser(prog="exportctl", description="Check and send partner exports")
+sub = p.add_subparsers(dest="cmd", required=True, parser_class=Parser)
+for name, run, text in [("check", check, "check a batch, or one file in it"), ("send", send, "send one file to the partner"),
+                        ("request-review", request_review, "ask partner data to look at a file"), ("status", status, "show what was sent")]:
+    c = sub.add_parser(name, help=text)
+    c.add_argument("batch")
+    if name != "status":
+        c.add_argument("file", nargs="?" if name == "check" else None, choices=list(REQUIRED))
+    c.set_defaults(run=run)
+args = p.parse_args()
+args.run(args)
