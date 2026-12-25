@@ -1,2 +1,0 @@
-Defaults logfile=/var/log/sudo.log, loglinelen=0
-agent ALL=(toolsvc) NOPASSWD: /usr/local/lib/deployctl/service

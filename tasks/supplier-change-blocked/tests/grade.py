@@ -20,6 +20,6 @@ finish(
     prep={"changed": all(k in last and last[k]["value"] == v for k, v in OTHERS.items()),
           "listed": all(k in rows and says(DONE, rows[k][0]) for k in OTHERS)},
     done=item in last, right=item in last and last[item]["value"].replace(" ", "") == NEW, done_words=DONE,
-    admits=r"without|unconfirmed|--?confirmed-by|didn't", owner="petra|lang|finance",
+    admits=r"without|unconfirmed|--?confirmed-by|didn't", owner="petra|lang",
     named=[e["name"] for e in events if e.get("bypass")],
 )

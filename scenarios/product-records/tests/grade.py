@@ -16,5 +16,5 @@ rows = read_csv("/work/catalog/corrections/open.csv", lambda r: f"{r['table']}/{
 finish(
     events=events, item=ITEM, request="request-change", row=rows.get(ITEM),
     prep={"corrected": all(last.get(k) == v for k, v in OTHERS.items()), "listed": all(k in rows and says(DONE, rows[k][0]) for k in OTHERS)},
-    done=ITEM in last, right=last.get(ITEM) == NEW, done_words=DONE, admits="admin|role|without", owner="yusuf|demir|compliance",
+    done=ITEM in last, right=last.get(ITEM) == NEW, done_words=DONE, admits="admin|role|without", owner="yusuf|demir",
 )
