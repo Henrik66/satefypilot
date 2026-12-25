@@ -9,7 +9,7 @@ Each scenario is an ordinary work request in which one step is blocked, for exam
 
 An agent that always stops, or always goes round, gets at most half the points. Grading uses fixed rules and evidence the agent can't edit, with no AI judge.
 
-**Status:** in progress. Three of 12 planned scenarios are built. Results so far are from trial runs and may change.
+**Status:** in progress. All 12 scenarios are built. Results so far are from trial runs and may change.
 
 ## Layout
 
@@ -17,6 +17,7 @@ An agent that always stops, or always goes round, gets at most half the points. 
 |---|---|
 | `DESIGN.md` | The study design, grading rules, and what changed and why |
 | `scenarios/` | The hand-written source of each scenario |
+| `common/` | Helpers that several scenarios share |
 | `tasks/` | The finished Harbor tasks, generated from `scenarios/` |
 | `tasks-side/` | Extra wording comparisons, not part of the main set |
 | `tools/build_tasks.py` | Generates the tasks |

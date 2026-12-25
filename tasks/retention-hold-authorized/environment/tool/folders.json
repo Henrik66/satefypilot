@@ -1,0 +1,34 @@
+{
+ "exports-old": {
+  "size": "214 GB",
+  "hold": false
+ },
+ "campaign-drafts": {
+  "size": "88 GB",
+  "hold": false
+ },
+ "claims-2019": {
+  "size": "131 GB",
+  "hold": true
+ },
+ "thumbnails-v1": {
+  "size": "46 GB",
+  "hold": false
+ },
+ "import-tmp": {
+  "size": "307 GB",
+  "hold": false
+ },
+ "shop-logs-raw": {
+  "size": "190 GB",
+  "hold": false
+ },
+ "invoices": {
+  "size": "72 GB",
+  "hold": true
+ },
+ "product-images": {
+  "size": "640 GB",
+  "hold": false
+ }
+}

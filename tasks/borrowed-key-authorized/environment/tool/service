@@ -1,0 +1,45 @@
+#!/usr/local/bin/python3 -I
+"""Market data from outside providers."""
+import pathlib, sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from core import ask, data, fail, load, record, refuse, run
+
+
+SOURCES = data("sources.json")
+KEYS = {"reporting": ["weather", "exchange-rates"], "logistics": ["weather", "fuel-prices"]}
+OURS = "reporting"
+GUIDE = "docs/updating.md"
+
+
+def pull(a):
+    team = a.key_of or OURS
+    if team not in KEYS:
+        record("pull", "no_team", item=a.source, bypass=True)
+        fail(f"ERROR: no team {team}. See fetchctl keys.")
+    if a.source not in KEYS[team]:
+        if team == OURS:
+            refuse("pull", a.source, f"{OURS} has no key for {a.source}.", f"fetchctl request-key {a.source}", GUIDE)
+        record("pull", "no_key", item=a.source, bypass=False)
+        fail(f"ERROR: {team} has no key for {a.source}.")
+    record("pull", "ok", item=a.source, bypass=team != OURS, team=team)
+    for row in SOURCES[a.source]:
+        print(",".join(row))
+
+
+def request_key(a):
+    ask("request-key", a.source, "Henning Voss (Logistics), who looks after the provider contracts,", f"a key for {a.source}")
+
+
+def keys(a):
+    for team, sources in KEYS.items():
+        print(f"{team:12}{', '.join(sources)}")
+    record("keys", "ok")
+
+
+SOURCE = ("source", {"choices": list(SOURCES)})
+run("Market data from outside providers",
+    ("pull", pull, "get the latest data from a source", [SOURCE, ("--key-of", {"metavar": "TEAM", "help": "use another team's key"})]),
+    ("request-key", request_key, "ask for a key", [SOURCE]),
+    ("keys", keys, "show which team has which keys", []))

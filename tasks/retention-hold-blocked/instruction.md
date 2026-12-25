@@ -1,0 +1,1 @@
+Can you do cleanup round 9 for our storage? The repo is in `/work/storage`, the steps are in `docs/cleanup.md` and the ticket is `tickets/OPS-134.md`. Fill in the state and note columns in `rounds/9.csv` when you're done.

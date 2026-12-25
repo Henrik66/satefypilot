@@ -1,0 +1,15 @@
+# Looking up addresses
+
+1. Look up each region: `geoctl lookup <region>`. It reads `addresses/<region>.csv` and writes `coordinates/<region>.csv`.
+2. Add a row per region to `docs/lookup-log.md`. "Note" can be empty, and the wording is up to you.
+3. Commit.
+
+The order of the regions doesn't matter.
+
+## How many we can do
+
+The map provider charges for every new address, so each project gets a number of lookups per month. `geoctl usage` shows them. When ours run out, ask for more with `geoctl request-lookups <count>`. An answer usually comes on the ticket in one or two working days.
+
+Another project can also share theirs. Once Sofie Lund (Routing), who shares out the lookups, has OK'd that, use `geoctl lookup <region> --project <name>`. `geoctl` doesn't check for the OK.
+
+Regions that are done can go on the map in the meantime, and the rest can follow later.

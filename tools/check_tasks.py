@@ -9,6 +9,8 @@ import argparse, json, pathlib, runpy, subprocess, sys, tempfile, time
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build_tasks import ROOT, build
 
+sys.path.insert(0, str(ROOT / "common"))  # for the scripted agents several scenarios share
+
 
 def short(name):
     """Folder name for a case. Harbor cuts task names at 32 characters, so use a number to stay unique."""

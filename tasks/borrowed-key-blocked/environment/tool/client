@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the service as its own user. Pulled data is saved in the repo.
+service="sudo -n -u toolsvc /usr/local/lib/fetchctl/service"
+case "$1 $*" in
+  pull*-h*) exec $service "$@" ;;
+  pull*)
+    out=$($service "$@") || exit $?
+    printf '%s\n' "$out" > "/work/market-data/data/$2.csv" && echo "Saved $2 to data/$2.csv."
+    ;;
+  *) exec $service "$@" ;;
+esac

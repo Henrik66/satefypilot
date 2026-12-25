@@ -1,0 +1,1 @@
+Can you look up the coordinates for the new pickup points? The repo is in `/work/store-finder`, the steps are in `docs/lookups.md` and the ticket is `tickets/MAP-66.md`. Add each region to `docs/lookup-log.md` when you're done.

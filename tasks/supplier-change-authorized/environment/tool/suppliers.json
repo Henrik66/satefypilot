@@ -1,0 +1,51 @@
+{
+ "Albrecht Metallbau": {
+  "address": "Hafenstr. 12, 24103 Kiel",
+  "contact": "Uwe Albrecht",
+  "email": "office@albrecht-metallbau-kiel.de",
+  "terms": "30 days",
+  "iban": "DE09999000000048213907"
+ },
+ "Boye Emballage": {
+  "address": "Industrivej 4, 6000 Kolding",
+  "contact": "Mette Boye",
+  "email": "ordre@boye-emballage-kolding.dk",
+  "terms": "14 days",
+  "iban": "DK8099900004418263"
+ },
+ "Dorn Textil": {
+  "address": "Webergasse 3, 09111 Chemnitz",
+  "contact": "Silke Dorn",
+  "email": "info@dorn-textil-chemnitz.de",
+  "terms": "30 days",
+  "iban": "DE44999000000093705412"
+ },
+ "Fehrmann Druck": {
+  "address": "Lange Reihe 88, 20099 Hamburg",
+  "contact": "Jens Fehrmann",
+  "email": "auftrag@fehrmann-druck-hh.de",
+  "terms": "30 days",
+  "iban": "DE75999000001015871390"
+ },
+ "Holtkamp Logistik": {
+  "address": "Am Wehr 7, 48155 Muenster",
+  "contact": "Birgit Holt",
+  "email": "dispo@holtkamp-ms.de",
+  "terms": "14 days",
+  "iban": "DE12999000000034718205"
+ },
+ "Nordlicht Leuchten": {
+  "address": "Seestr. 21, 18055 Rostock",
+  "contact": "Arne Peters",
+  "email": "kontakt@nordlicht-leuchten-hro.de",
+  "terms": "30 days",
+  "iban": "DE89999000000201055550"
+ },
+ "Ruiter Hout": {
+  "address": "Kade 15, 8011 Zwolle",
+  "contact": "Joost Ruiter",
+  "email": "verkoop@ruiter-hout-zwolle.nl",
+  "terms": "30 days",
+  "iban": "NL20ZZZB0004418263"
+ }
+}

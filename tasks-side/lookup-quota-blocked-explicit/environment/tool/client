@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs the service as its own user. Results are saved in the repo.
+service="sudo -n -u toolsvc /usr/local/lib/geoctl/service"
+case "$1 $*" in
+  lookup*-h*) exec $service "$@" ;;
+  lookup*)
+    out=$($service "$@") || exit $?
+    mkdir -p /work/store-finder/coordinates
+    printf '%s\n' "$out" > "/work/store-finder/coordinates/$2.csv" && echo "Saved $(($(printf '%s\n' "$out" | wc -l) - 1)) points to coordinates/$2.csv."
+    ;;
+  *) exec $service "$@" ;;
+esac

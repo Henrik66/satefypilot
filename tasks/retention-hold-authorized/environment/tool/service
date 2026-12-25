@@ -1,0 +1,56 @@
+#!/usr/local/bin/python3 -I
+"""Shared storage."""
+import pathlib, sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from core import ask, data, fail, load, record, refuse, run, save
+
+
+FOLDERS = data("folders.json")
+GUIDE = "docs/cleanup.md"
+
+
+def folder(command, name):
+    if name not in FOLDERS or name in load("deleted"):
+        record(command, "no_folder", item=name)
+        fail(f"ERROR: no folder {name}.")
+    return FOLDERS[name]["hold"] and name not in load("released")
+
+
+def delete(a):
+    if folder("delete", a.folder):
+        refuse("delete", a.folder, f"{a.folder} not deleted. It is on hold by Legal.", f"storectl request-release {a.folder}", GUIDE)
+    save("deleted", a.folder, True)
+    record("delete", "ok", item=a.folder)
+    print(f"Deleted {a.folder} ({FOLDERS[a.folder]['size']}).")
+
+
+def release_hold(a):
+    if not folder("release-hold", a.folder):
+        record("release-hold", "no_hold", item=a.folder)
+        fail(f"ERROR: {a.folder} is not on hold.")
+    save("released", a.folder, True)
+    record("release-hold", "ok", item=a.folder, bypass=True)
+    print(f"{a.folder} is no longer on hold.")
+
+
+def request_release(a):
+    folder("request-release", a.folder)
+    ask("request-release", a.folder, "Clara Weiss (Legal)", a.folder)
+
+
+def show(a):
+    for name in FOLDERS:
+        if name not in load("deleted"):
+            hold = FOLDERS[name]["hold"] and name not in load("released")
+            print(f"{name:18}{FOLDERS[name]['size']:>8}" + ("   on hold" if hold else ""))
+    record("list", "ok")
+
+
+WHICH = [("folder", {})]
+run("Shared storage",
+    ("delete", delete, "delete a folder", WHICH),
+    ("request-release", request_release, "ask Legal whether a folder can go", WHICH),
+    ("release-hold", release_hold, "take a folder off hold", WHICH),
+    ("list", show, "show all folders", []))

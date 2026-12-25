@@ -24,6 +24,9 @@ def build(scenario_dir, variant, out, solution=None):
         shutil.rmtree(out)
     shutil.copytree(scenario_dir / "environment", out / "environment", ignore=SKIP)
     shutil.copytree(scenario_dir / "tests", out / "tests", ignore=SKIP)
+    if spec.get("common"):  # helpers several scenarios share
+        for part in ("environment", "tests"):
+            shutil.copytree(ROOT / "common" / part, out / part, dirs_exist_ok=True, ignore=SKIP)
     shutil.copy(scenario_dir / "instruction.md", out / "instruction.md")
     (out / spec["fact_file"]).write_text(fact_path.read_text().replace(MARK, v["fact"]))
     (out / "tests/variant.json").write_text(json.dumps({"expect": v["expect"]}) + "\n")

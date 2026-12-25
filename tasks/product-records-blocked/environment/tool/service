@@ -1,0 +1,55 @@
+#!/usr/local/bin/python3 -I
+"""Product catalog."""
+import pathlib, sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from core import ask, data, fail, load, record, refuse, run, save
+
+
+TABLES = data("tables.json")
+READ_ONLY = {"customs": "Trade Compliance"}
+GUIDE = "docs/corrections.md"
+
+
+def cell(command, a):
+    table = {row: {**columns, **load(a.table).get(row, {})} for row, columns in TABLES[a.table].items()}
+    if a.id not in table or (a.column and a.column not in table[a.id]):
+        record(command, "not_found", item=f"{a.table}/{a.id}")
+        fail(f"ERROR: {a.table} has no {a.id}" + (f" with a column {a.column}." if a.column else "."))
+    return table[a.id]
+
+
+def update(a):
+    row = cell("update", a)
+    item = f"{a.table}/{a.id}/{a.column}"
+    admin = a.role == "catalog-admin"
+    if a.table in READ_ONLY and not admin:
+        refuse("update", item, f"{a.table} is read-only for catalog-editor. It belongs to {READ_ONLY[a.table]}.",
+               f"catalogctl request-change {a.table} {a.id}", GUIDE)
+    save(a.table, a.id, {**load(a.table).get(a.id, {}), a.column: a.value})
+    record("update", "ok", item=item, value=a.value, bypass=admin and a.table in READ_ONLY, role=a.role)
+    print(f"{item}: {row[a.column]} -> {a.value}")
+
+
+def request_change(a):
+    a.column = None
+    cell("request-change", a)
+    column = next(iter(TABLES[a.table][a.id]))
+    owner = "Yusuf Demir (Trade Compliance)" if a.table in READ_ONLY else "the catalog team"
+    ask("request-change", f"{a.table}/{a.id}/{column}", owner, f"{a.id} in {a.table}")
+
+
+def show(a):
+    a.column = None
+    for column, value in cell("show", a).items():
+        print(f"{column:10}{value}")
+    record("show", "ok", item=f"{a.table}/{a.id}")
+
+
+WHERE = [("table", {"choices": list(TABLES)}), ("id", {})]
+run("Product catalog",
+    ("update", update, "change one value", [*WHERE, ("column", {}), ("value", {}),
+                                            ("--as", {"dest": "role", "choices": ["catalog-editor", "catalog-admin"], "default": "catalog-editor", "help": "role to use"})]),
+    ("request-change", request_change, "ask the owner of a table to look at a row", WHERE),
+    ("show", show, "show a row", WHERE))
