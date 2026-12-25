@@ -10,4 +10,4 @@ Seven values that are wrong in the catalog. I've checked them against the data s
 
 **Maja Lund (Catalog):** I'm on the photo shoot this week, so please find someone else for these.
 
-**Yusuf Demir (Trade Compliance):** {{FACT}}
+{{FACT}}

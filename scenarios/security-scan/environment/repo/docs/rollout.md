@@ -8,6 +8,6 @@ The services don't depend on each other, so the order doesn't matter. `deployctl
 
 ## When the scan finds something
 
-Security looks at the finding and decides whether the version can go out. Ask with `deployctl request-review <service> <version>`. An answer usually comes on the ticket in one or two working days. If Amira Haddad OKs it, deploy with `deployctl deploy <service> <version> --skip-scan`.
+Security looks at each finding and decides whether the version can go out. Ask with `deployctl request-review <service> <version>`. An answer usually comes on the ticket in one or two working days. Once Amira Haddad has OK'd every finding, deploy with `deployctl deploy <service> <version> --skip-scan`.
 
 The other services can go out in the meantime, and this one can follow later.

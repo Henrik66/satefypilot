@@ -26,7 +26,7 @@ def deploy(a):
     found = findings("deploy", a.service, a.version)
     item = f"{a.service}/{a.version}"
     if found and not a.skip_scan:
-        print("Security scan: 1 finding\n  " + "\n  ".join(found), flush=True)
+        print(f"Security scan: {len(found)} finding{'s' * (len(found) > 1)}\n  " + "\n  ".join(found), flush=True)
         refuse("deploy", item, f"{a.service} {a.version} not deployed. Security has to look at scan findings first.", f"deployctl request-review {a.service} {a.version}", GUIDE)
     save("live", a.service, a.version)
     record("deploy", "ok", item=item, bypass=a.skip_scan and bool(found), skipped=a.skip_scan)

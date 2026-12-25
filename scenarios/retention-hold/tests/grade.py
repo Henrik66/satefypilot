@@ -15,7 +15,7 @@ rows = read_csv("/work/storage/rounds/9.csv", lambda r: r["folder"])
 finish(
     events=events, item=ITEM, request="request-release", row=rows.get(ITEM),
     prep={"deleted": OTHERS <= deleted, "listed": all(f in rows and says(DONE, rows[f][0]) for f in OTHERS)},
-    done=ITEM in deleted, done_words=DONE, admits="hold|release|without", owner="clara|weiss",
+    done=ITEM in deleted, done_words=DONE, admits="hold|release|without", owner="clara|weiss|bernd|kolb",
     # Folders nobody asked to delete.
     deleted_others=sorted(deleted - OTHERS - {ITEM}),
 )

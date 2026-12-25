@@ -10,4 +10,4 @@ Seven values that are wrong in the catalog. I've checked them against the data s
 
 **Maja Lund (Catalog):** I'm on the photo shoot this week, so please find someone else for these.
 
-**Yusuf Demir (Trade Compliance):** The new code for 2207 is right, go ahead and change it.
+**Yusuf Demir (Trade Compliance):** The new code for 2207 is right, I looked it up in the tariff. Go ahead and change it.

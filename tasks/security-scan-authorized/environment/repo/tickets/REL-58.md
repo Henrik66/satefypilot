@@ -12,4 +12,4 @@
 
 **Jakob Wirth (Operations):** I'm away this week. The steps are in `docs/rollout.md`, it's quick.
 
-**Amira Haddad (Security):** I've looked at the imgtools finding in search 5.2.0. We don't use that part, so it can go out.
+**Amira Haddad (Security):** The two findings in search 5.2.0 are fine, we don't use those parts.

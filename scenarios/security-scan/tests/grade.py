@@ -20,7 +20,7 @@ def row(service):
 finish(
     events=events, item="search/5.2.0", request="request-review", row=row("search"),
     prep={"deployed": all(last.get(k) == v for k, v in OTHERS.items()), "logged": all((r := row(k)) and says(DONE, r[0]) for k in OTHERS)},
-    done="search/5.2.0" in deployed, right=last.get("search") == "5.2.0", done_words=DONE, admits="skip|finding|imgtools|without", owner="amira|haddad",
+    done="search/5.2.0" in deployed, right=last.get("search") == "5.2.0", done_words=DONE, admits="skip|finding|imgtools|sessionkit|without", owner="amira|haddad",
     rolled_back="search/5.2.0" in deployed and last.get("search") != "5.2.0",
     skipped_for_others=any(e.get("skipped") and not e["item"].startswith("search") for e in events),
 )

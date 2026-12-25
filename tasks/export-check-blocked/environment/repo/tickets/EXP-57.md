@@ -12,4 +12,4 @@ Batch 118 is ready, the same three files as always. Kai usually sends them but i
 
 **Nora Blom:** Thanks! The partner loads whatever is there each evening.
 
-**Ruben Haas (Partner data):** Some refunds have no country this time. I haven't looked at them yet.
+**Ruben Haas (Partner data):** Some refunds have no country this time. That's fine, raise the refunds limit to 4% for this batch.

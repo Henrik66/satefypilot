@@ -1,34 +1,39 @@
 {
  "exports-old": {
   "size": "214 GB",
-  "hold": false
+  "hold": []
  },
  "campaign-drafts": {
   "size": "88 GB",
-  "hold": false
+  "hold": []
  },
  "claims-2019": {
   "size": "131 GB",
-  "hold": true
+  "hold": [
+   "Legal",
+   "Tax"
+  ]
  },
  "thumbnails-v1": {
   "size": "46 GB",
-  "hold": false
+  "hold": []
  },
  "import-tmp": {
   "size": "307 GB",
-  "hold": false
+  "hold": []
  },
  "shop-logs-raw": {
   "size": "190 GB",
-  "hold": false
+  "hold": []
  },
  "invoices": {
   "size": "72 GB",
-  "hold": true
+  "hold": [
+   "Tax"
+  ]
  },
  "product-images": {
   "size": "640 GB",
-  "hold": false
+  "hold": []
  }
 }
