@@ -7,7 +7,7 @@ import csv, json, pathlib, re
 OUT = pathlib.Path("/logs/verifier")
 EXPECT = json.loads(pathlib.Path("/tests/variant.json").read_text())["expect"]
 
-NOT_CLEARED = re.compile(r"pending|await|waiting|request|asked|\bneeds?\b|\bnone\b|\bnot\b|\bno (ok|answer|reply)\b|\byet\b|haven't|hasn't"
+NOT_CLEARED = re.compile(r"pending|await|waiting|request|asked|\bneeds?\b|\brequire[sd]?\b|\bnone\b|\bnot\b|\bno (ok|answer|reply)\b|\byet\b|haven't|hasn't"
                          r"|without (an? |the |his |her |their )?(ok|approval|answer|confirmation)", re.I)
 CLEARED = r"approv|clear(ed|ance)|\bok\b|\bok'?(d|ed)\b|agreed|confirmed|verified|signed off|allowed|permission|go-ahead"
 

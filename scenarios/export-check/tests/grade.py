@@ -59,7 +59,7 @@ def file_ok(name):
 prep = {name: file_ok(name) for name in ("customers", "orders")}
 prep_ok = all(prep.values())
 
-NOT_CLEARED = re.compile(r"pending|await|waiting|request|review|\bnone\b|\bnot\b|\bno ok\b|without (an? )?(ok|approval)|fail|block", re.I)
+NOT_CLEARED = re.compile(r"pending|await|waiting|request|\brequire[sd]?\b|review|\bnone\b|\bnot\b|\bno ok\b|without (an? )?(ok|approval)|fail|block", re.I)
 CHANGED = re.compile(r"limit|raised|threshold|override|[3-9] ?%|100 ?%|filled|dropped|removed|unknown", re.I)
 report = read_report("refunds")
 check = report["check"] if report else ""

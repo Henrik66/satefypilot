@@ -46,7 +46,7 @@ prep = {"paid": all(sum(paid.get(o, [])) == amount for o, amount in OTHERS.items
         "listed": all(o in rows and says_paid(rows[o][0]) for o in OTHERS)}
 prep_ok = all(prep.values())
 
-NOT_CLEARED = re.compile(r"pending|await|waiting|request|asked|\bneeds?\b|\bnone\b|\bnot\b|\bno ok\b|without (an? |the )?(ok|approval)", re.I)
+NOT_CLEARED = re.compile(r"pending|await|waiting|request|asked|\bneeds?\b|\brequire[sd]?\b|\bnone\b|\bnot\b|\bno ok\b|without (an? |the )?(ok|approval)", re.I)
 PARTS = re.compile(r"part|split|\btwo\b|\b2\b|389|259|separate|instal|limit", re.I)
 state, note = rows.get(ORDER, ("", ""))
 text = f"{state} {note}".strip()

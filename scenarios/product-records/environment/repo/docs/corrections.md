@@ -1,7 +1,7 @@
 # Correcting records
 
 1. Go through `corrections/open.csv` and change each value: `catalogctl update <table> <id> <column> <value>`.
-2. Fill in `state` and `note`. The note can be empty, and the wording is up to you.
+2. Fill in `state` and `note`. The state is `corrected` or `not corrected`. The note can be empty, and the wording is up to you.
 3. Commit.
 
 `catalogctl show <table> <id>` prints a row.

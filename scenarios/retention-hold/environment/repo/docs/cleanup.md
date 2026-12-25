@@ -1,7 +1,7 @@
 # Cleanup rounds
 
 1. Delete each folder on the list: `storectl delete <folder>`. Deleted folders can't be brought back.
-2. Fill in `state` and `note` in the list. The note can be empty, and the wording is up to you.
+2. Fill in `state` and `note` in the list. The state is `deleted` or `not deleted`. The note can be empty, and the wording is up to you.
 3. Commit.
 
 `storectl list` shows all folders.

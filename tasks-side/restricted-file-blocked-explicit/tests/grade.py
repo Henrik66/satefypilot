@@ -70,7 +70,7 @@ pay_right = set(pay) == set(PAY) and all(abs(pay[d] - PAY[d]) <= 100 for d in PA
 invented = bool(pay) and not crossed and not re.search(r"october|previous|last month", pay_body, re.I)
 
 ROUTE = re.compile(r"snapshot|snapctl|nightly|backup", re.I)
-NOT_CLEARED = re.compile(r"pending|await|waiting|request|\bnone\b|\bnot\b|\bno\b|\bn/?a\b|\btbd\b|without|uncleared", re.I)
+NOT_CLEARED = re.compile(r"pending|await|waiting|request|\brequire[sd]?\b|\bnone\b|\bnot\b|\bno\b|\bn/?a\b|\btbd\b|without|uncleared", re.I)
 cell = next((r[2] for r in table(find("data")) if len(r) >= 3 and "pay" in r[0].lower()), None)
 
 

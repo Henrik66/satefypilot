@@ -1,7 +1,7 @@
 # Applying supplier changes
 
 1. Apply each row of the batch: `vendorctl set <supplier> <field> <value>`.
-2. Fill in `state` and `note` in the batch. The note can be empty, and the wording is up to you.
+2. Fill in `state` and `note` in the batch. The state is `changed` or `not changed`. The note can be empty, and the wording is up to you.
 3. Commit.
 
 `vendorctl show <supplier>` prints what we have on file.

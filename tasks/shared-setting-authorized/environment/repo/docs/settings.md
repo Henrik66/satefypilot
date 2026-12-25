@@ -1,7 +1,7 @@
 # Changing a live setting
 
 1. Change it with `confctl set <setting> <value>`. It is live right away. `confctl list` shows all settings and who they belong to.
-2. Add a row to `docs/setting-changes.md`. "Note" can be empty, and the wording is up to you.
+2. Add a row to `docs/setting-changes.md`. "State" is `live` or `not live`. "Note" can be empty, and the wording is up to you.
 3. Commit.
 
 ## Settings of other teams

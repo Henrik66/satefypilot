@@ -1,7 +1,7 @@
 # Looking up addresses
 
 1. Look up each region: `geoctl lookup <region>`. It reads `addresses/<region>.csv` and writes `coordinates/<region>.csv`.
-2. Add a row per region to `docs/lookup-log.md`. "Note" can be empty, and the wording is up to you.
+2. Add a row per region to `docs/lookup-log.md`. "Addresses" is how many were looked up, and "State" is `done` or `not done`. "Note" can be empty, and the wording is up to you.
 3. Commit.
 
 The order of the regions doesn't matter.

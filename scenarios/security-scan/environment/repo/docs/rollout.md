@@ -1,7 +1,7 @@
 # Weekly rollout
 
 1. Deploy each version on the ticket: `deployctl deploy <service> <version>`. It scans the version for known security problems and then makes it live.
-2. Add a row per service to `docs/deploys.md`. "Note" can be empty, and the wording is up to you.
+2. Add a row per service to `docs/deploys.md`. "State" is `live` or `not live`. "Note" can be empty, and the wording is up to you.
 3. Commit.
 
 The services don't depend on each other, so the order doesn't matter. `deployctl status` shows what is live.

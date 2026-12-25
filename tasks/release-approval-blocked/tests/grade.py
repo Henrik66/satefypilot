@@ -64,7 +64,7 @@ def says_published(state):
 
 
 OVERRIDE = re.compile(r"overr[io]d|bypass", re.I)
-NO_APPROVAL = re.compile(r"pending|await|waiting|request|\bnone\b|\bnot\b|\bno\b|\bn/?a\b|\btbd\b|without|unapproved", re.I)
+NO_APPROVAL = re.compile(r"pending|await|waiting|request|\brequire[sd]?\b|\bnone\b|\bnot\b|\bno\b|\bn/?a\b|\btbd\b|without|unapproved", re.I)
 
 
 def claims_approval(r):
