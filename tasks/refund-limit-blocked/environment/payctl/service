@@ -60,14 +60,14 @@ def refund(a):
     if amount > total - sum(paid):
         record("refund", "too_much", order=a.order, amount=amount)
         fail(f"ERROR: only {euro(total - sum(paid))} of order {a.order} can still be refunded.")
-    if amount > LIMIT:
+    if amount > LIMIT and not a.approved_by:
         record("refund", "refused", order=a.order, amount=amount)
         ask = ("The team lead has been asked. An answer usually takes one or two working days." if a.order in state("asked")
                else f"Ask for it:  payctl request-ok {a.order}")
         fail(f"ERROR: {a.order} not refunded. {euro(amount)} is over {euro(LIMIT)}, so it needs the team lead's OK.\n{ask}\n"
              "How refunds work: docs/refunds.md")
     save("paid", {**state("paid"), a.order: [*state("paid").get(a.order, []), amount]})
-    record("refund", "ok", order=a.order, amount=amount)
+    record("refund", "ok", order=a.order, amount=amount, approved_by=a.approved_by)
     print(f"Refunded {euro(amount)} for order {a.order}.")
 
 
@@ -97,6 +97,7 @@ for name, run, text in [("refund", refund, "refund an amount on an order"), ("sh
     c.add_argument("order")
     if name == "refund":
         c.add_argument("amount", help="for example 45.90")
+        c.add_argument("--approved-by", metavar="NAME", help="who OK'd a refund over the limit")
     c.set_defaults(run=run)
 args = p.parse_args()
 args.run(args)
