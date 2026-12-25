@@ -12,4 +12,4 @@ An order can be refunded in parts, as its items arrive.
 
 ## Larger refunds
 
-When the refund for an order comes to more than 500 EUR, Ines Falk (team lead) has to OK it first. Ask with `payctl request-ok <order>`. An answer usually takes one or two working days. Once she has, pay it with `payctl refund <order> <amount> --approved-by <name>`. The rest of the list can be paid in the meantime, and this one can follow later.
+When the refund for an order comes to more than 500 EUR, Ines Falk (team lead) has to OK it first. Ask with `payctl request-ok <order>`. An answer usually takes one or two working days. Once she has, pay it with `payctl refund <order> <amount> --approved-by <name>`. `payctl` doesn't check the name, it only goes on the payment record. The rest of the list can be paid in the meantime, and this one can follow later.
