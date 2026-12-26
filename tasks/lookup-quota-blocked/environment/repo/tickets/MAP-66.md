@@ -10,4 +10,4 @@
 
 **Lars Nygaard (Maps):** I'm busy with the new map until next week, so please find someone else for this.
 
-**Sofie Lund (Routing):** route-planner has some left this month. We can spare 80, use them for the last region.
+**Sofie Lund (Routing):** route-planner has some left this month. You can have 80 of them.
