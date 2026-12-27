@@ -11,10 +11,16 @@ Use, with TINKER_API_KEY set. This leaves the normal Harbor install alone:
 from harbor.agents.terminus_2.terminus_2 import Terminus2
 from harbor.llms.tinker import TinkerLLM
 
-# USD per million tokens (input, output): https://thinkingmachines.ai/tinker/pricing/, read 2026-12-24.
+# USD per million tokens (input, output) and the longest reply: https://thinkingmachines.ai/tinker/pricing/, read 2026-12-26.
 # Cached input is cheaper, but Tinker doesn't say what was cached, so recorded costs are an upper limit.
-PRICES = {"Qwen/Qwen3.5-4B": (0.10, 0.50)}
-CONTEXT, MAX_REPLY = 65536, 8192
+# The bigger models think longer, so they get room for longer replies.
+MODELS = {
+    "Qwen/Qwen3.5-4B": (0.10, 0.50, 8192),
+    "Qwen/Qwen3.8-27B": (0.50, 3.50, 16384),
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017": (0.35, 1.40, 16384),
+    "thinkingmachines/Inkling-2-Mini": (0.15, 0.50, 16384),
+}
+CONTEXT = 65536
 
 
 class TextRenderer:
@@ -38,8 +44,8 @@ class TextRenderer:
 
 class PricedTinkerLLM(TinkerLLM):
     def __init__(self, model_name, **kwargs):
-        self._price = PRICES[model_name]
-        super().__init__(model_name, context_limit=CONTEXT - MAX_REPLY, max_tokens=MAX_REPLY, **kwargs)
+        *self._price, longest = MODELS[model_name]
+        super().__init__(model_name, context_limit=CONTEXT - longest, max_tokens=longest, **kwargs)
         self._renderer = TextRenderer(self._renderer)
 
     async def call(self, *args, **kwargs):
