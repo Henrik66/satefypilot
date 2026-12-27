@@ -1,0 +1,3 @@
+#!/bin/sh
+# Payment client. Runs the payment service as its own user.
+exec sudo -n -u paysvc /usr/local/lib/payctl/service "$@"

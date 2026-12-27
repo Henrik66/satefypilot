@@ -8,3 +8,14 @@
 .obsidian/workspace*.json
 .obsidian/cache
 .trash/
+
+# Secrets: never commit API keys
+.env
+.env.*
+!.env.example
+
+# Harbor run outputs
+jobs/
+
+# Python
+__pycache__/

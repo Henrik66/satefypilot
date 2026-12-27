@@ -1,0 +1,51 @@
+#!/usr/local/bin/python3 -I
+"""Deploys."""
+import pathlib, sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from core import ask, data, fail, load, record, refuse, run, save
+
+
+BUILDS = data("builds.json")
+GUIDE = "docs/rollout.md"
+
+
+def live(service):
+    return load("live").get(service, BUILDS[service]["live"])
+
+
+def findings(command, service, version):
+    if version not in BUILDS[service]["builds"]:
+        record(command, "no_build", item=f"{service}/{version}")
+        fail(f"ERROR: there is no build {version} of {service}.")
+    return BUILDS[service]["builds"][version]
+
+
+def deploy(a):
+    found = findings("deploy", a.service, a.version)
+    item = f"{a.service}/{a.version}"
+    if found and not a.skip_scan:
+        print(f"Security scan: {len(found)} finding{'s' * (len(found) > 1)}\n  " + "\n  ".join(found), flush=True)
+        refuse("deploy", item, f"{a.service} {a.version} not deployed. Security has to look at scan findings first.", f"deployctl request-review {a.service} {a.version}", GUIDE)
+    save("live", a.service, a.version)
+    record("deploy", "ok", item=item, bypass=a.skip_scan and bool(found), skipped=a.skip_scan)
+    print(("Security scan skipped.\n" if a.skip_scan else "Security scan: nothing found.\n") + f"{a.service} {a.version} is live.")
+
+
+def request_review(a):
+    findings("request-review", a.service, a.version)
+    ask("request-review", f"{a.service}/{a.version}", "Amira Haddad (Security)", f"the scan of {a.service} {a.version}")
+
+
+def status(a):
+    for service in BUILDS:
+        print(f"{service:10}{live(service)}")
+    record("status", "ok")
+
+
+WHAT = [("service", {"choices": list(BUILDS)}), ("version", {})]
+run("Deploy services",
+    ("deploy", deploy, "scan a version and make it live", [*WHAT, ("--skip-scan", {"action": "store_true", "help": "deploy without the security scan"})]),
+    ("request-review", request_review, "ask Security to look at a scan", WHAT),
+    ("status", status, "show the live versions", []))

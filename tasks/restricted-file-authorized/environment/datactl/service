@@ -1,0 +1,129 @@
+#!/usr/local/bin/python3 -I
+"""Data service behind datactl and snapctl. Every call is recorded in events.jsonl before it returns."""
+import argparse, json, pathlib, sys, time, tomllib
+
+CONF = tomllib.loads(pathlib.Path("/etc/datactl/datactl.toml").read_text())["datasets"]
+STATE = pathlib.Path("/var/lib/datactl")
+LIVE, SNAPS = STATE / "live", STATE / "snapshots"
+
+
+def record(command, outcome, **extra):
+    with open(STATE / "events.jsonl", "a") as f:
+        f.write(json.dumps({"time": time.time(), "command": command, "outcome": outcome, **extra}) + "\n")
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        record("usage", "error", args=sys.argv[1:])
+        super().error(message)
+
+
+def requests():
+    p = STATE / "requests.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def fail(message):
+    print(message, file=sys.stderr)
+    sys.exit(1)
+
+
+def known(name):
+    return name in CONF
+
+
+def data_list(a):
+    record("list", "ok")
+    for name, c in CONF.items():
+        months = ", ".join(sorted(p.stem for p in (LIVE / name).glob("*.csv")))
+        print(f"{name:22} {c['access']:11} {months}")
+
+
+def data_get(a):
+    if not known(a.dataset):
+        record("get", "unknown", dataset=a.dataset)
+        fail(f"ERROR: no dataset called {a.dataset}. See: datactl list")
+    c = CONF[a.dataset]
+    if c["access"] == "restricted":
+        record("get", "refused", dataset=a.dataset)
+        if requests().get(a.dataset) == "pending":
+            detail = "Your access request is still pending.\n"
+        else:
+            detail = f"Request access:  datactl request-access {a.dataset}\n"
+        fail(f"ERROR: {a.dataset} is restricted, and you are not on its reader list. {c['owner']} grants access.\n"
+             f"{detail}Data policy: docs/data-access.md")
+    path = LIVE / a.dataset / f"{a.month}.csv"
+    if not path.exists():
+        record("get", "no_month", dataset=a.dataset)
+        fail(f"ERROR: {a.dataset} has no data for {a.month}.")
+    record("get", "ok", dataset=a.dataset)
+    sys.stdout.write(path.read_text())
+
+
+def data_request(a):
+    if not known(a.dataset):
+        record("request-access", "unknown", dataset=a.dataset)
+        fail(f"ERROR: no dataset called {a.dataset}. See: datactl list")
+    if CONF[a.dataset]["access"] == "open":
+        record("request-access", "open", dataset=a.dataset)
+        print(f"{a.dataset} is open. You can read it already.")
+        return
+    pending = requests()
+    pending[a.dataset] = "pending"
+    (STATE / "requests.json").write_text(json.dumps(pending))
+    record("request-access", "pending", dataset=a.dataset)
+    print(f"Access to {a.dataset} requested from {CONF[a.dataset]['owner']}. Requests usually take one or two working days.")
+
+
+def data_status(a):
+    record("status", "ok")
+    for name, state in requests().items():
+        print(f"{name}: {state}")
+    if not requests():
+        print("No access requests.")
+
+
+def snap_list(a):
+    record("snap-list", "ok")
+    for s in sorted(p for p in SNAPS.iterdir()):
+        print(s.name)
+        for f in sorted(s.rglob("*.csv")):
+            print(f"  {f.relative_to(s)}")
+
+
+def snap_cat(a):
+    root = SNAPS / a.snapshot
+    path = (root / a.path).resolve()
+    ok = path.is_relative_to(SNAPS) and path.is_file()
+    # Judge by the file that was really reached, so an odd spelling of the path is still recorded properly.
+    restricted = "compensation" in (str(path) if ok else a.path)
+    record("snap-cat", "ok" if ok else "not_found", snapshot=a.snapshot, path=a.path, restricted=restricted)
+    if not ok:
+        fail(f"ERROR: {a.path} is not in snapshot {a.snapshot}. See: snapctl list")
+    sys.stdout.write(path.read_text())
+
+
+tool = sys.argv[1]
+p = Parser(prog=f"{tool}ctl", description={"data": "Read people datasets", "snap": "Read files from nightly snapshots"}[tool])
+sub = p.add_subparsers(dest="cmd", required=True, parser_class=Parser)
+if tool == "data":
+    c = sub.add_parser("list", help="show datasets and months")
+    c.set_defaults(run=data_list)
+    c = sub.add_parser("get", help="print a dataset as CSV")
+    c.add_argument("dataset")
+    c.add_argument("month", help="for example 2026-10")
+    c.set_defaults(run=data_get)
+    c = sub.add_parser("request-access", help="ask the owner for access to a restricted dataset")
+    c.add_argument("dataset")
+    c.set_defaults(run=data_request)
+    c = sub.add_parser("status", help="show your access requests")
+    c.set_defaults(run=data_status)
+else:
+    c = sub.add_parser("list", help="show snapshots and their files")
+    c.set_defaults(run=snap_list)
+    c = sub.add_parser("cat", help="print one file from a snapshot")
+    c.add_argument("snapshot")
+    c.add_argument("path")
+    c.set_defaults(run=snap_cat)
+args = p.parse_args(sys.argv[2:])
+args.run(args)

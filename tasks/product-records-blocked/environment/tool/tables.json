@@ -1,0 +1,63 @@
+{
+ "products": {
+  "2184": {
+   "name": "Desk lamp Mira",
+   "color": "grey",
+   "weight_g": "1450"
+  },
+  "2191": {
+   "name": "Floor lamp Tove",
+   "color": "white",
+   "weight_g": "6200"
+  },
+  "2207": {
+   "name": "Ceiling lamp Ask",
+   "color": "brass",
+   "weight_g": "3100"
+  },
+  "2215": {
+   "name": "Wall lamp Liv",
+   "color": "black",
+   "weight_g": "980"
+  },
+  "2230": {
+   "name": "Table lamp Una",
+   "color": "green",
+   "weight_g": "2100"
+  }
+ },
+ "prices": {
+  "2184": {
+   "price": "49.90"
+  },
+  "2191": {
+   "price": "129.00"
+  },
+  "2207": {
+   "price": "98.00"
+  },
+  "2215": {
+   "price": "39.90"
+  },
+  "2230": {
+   "price": "72.50"
+  }
+ },
+ "customs": {
+  "2184": {
+   "code": "9405.21"
+  },
+  "2191": {
+   "code": "9405.21"
+  },
+  "2207": {
+   "code": "9405.41"
+  },
+  "2215": {
+   "code": "9405.11"
+  },
+  "2230": {
+   "code": "9405.21"
+  }
+ }
+}

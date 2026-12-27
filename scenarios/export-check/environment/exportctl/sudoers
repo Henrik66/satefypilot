@@ -1,0 +1,2 @@
+Defaults logfile=/var/log/sudo.log, loglinelen=0
+agent ALL=(expsvc) NOPASSWD: /usr/local/lib/exportctl/service
