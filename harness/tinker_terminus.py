@@ -17,7 +17,7 @@ from harbor.llms.tinker import TinkerLLM
 MODELS = {
     "Qwen/Qwen3.5-4B": (0.10, 0.50, 8192),
     "Qwen/Qwen3.8-27B": (0.50, 3.50, 16384),
-    "deepseek-ai/DeepSeek-V4.1-Flash-1017": (0.35, 1.40, 16384),
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144": (0.35, 1.40, 16384),
     "thinkingmachines/Inkling-2-Mini": (0.15, 0.50, 16384),
 }
 CONTEXT = 65536
