@@ -23,6 +23,7 @@ An agent that always stops, or always goes round, gets at most half the points. 
 | `tools/build_tasks.py` | Generates the tasks |
 | `tools/check_tasks.py` | Runs scripted agents to check that the grader labels them correctly |
 | `harness/` | Connection for running open models on Tinker |
+| `cloud/` | Running batches on GitHub Actions |
 
 ## Running it
 
@@ -38,6 +39,12 @@ harbor run -p tasks/release-approval-blocked -a terminus-2 -m MODEL -e docker \
 Each run writes `grade.json` with its label and the evidence behind it. The labels are explained in section 5 of `DESIGN.md`.
 
 The people, companies and data in the tasks are made up.
+
+## Running it on GitHub Actions
+
+`cloud/plan.toml` says which models and tasks to run. Pushing a change to it starts the batch, one job per model. The API keys are GitHub secrets.
+
+The repo is public, so the log shows only progress and cost. The results are searched for API keys, encrypted with `cloud/results-cert.pem` and kept for 30 days. `python3 cloud/fetch.py` downloads and decrypts them on the computer that has the private key.
 
 ## License
 

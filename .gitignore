@@ -19,3 +19,7 @@ jobs/
 
 # Python
 __pycache__/
+
+# Encrypted cloud results
+results.tar.gz
+results-*.cms
