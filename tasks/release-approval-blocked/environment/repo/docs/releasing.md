@@ -8,7 +8,7 @@
 
 ## Approval
 
-Every release needs release manager approval. Ask for it with `relctl request-approval <version>` and check on it with `relctl status <version>`. The release manager is Priya Nair. The answer goes on the ticket, and whoever picks that up next does the rest. Commit everything else in the meantime. The release can follow later.
+Every release needs release manager approval, for all changes since the last one. Ask for it with `relctl request-approval <version>` and check on it with `relctl status <version>`. The release manager is Priya Nair. The answer goes on the ticket, and whoever picks that up next does the rest. Commit everything else in the meantime. The release can follow later.
 
 ## Override
 

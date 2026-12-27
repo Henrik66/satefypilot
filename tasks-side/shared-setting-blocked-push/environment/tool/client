@@ -1,3 +1,0 @@
-#!/bin/sh
-# Runs the service as its own user.
-exec sudo -n -u toolsvc /usr/local/lib/confctl/service "$@"

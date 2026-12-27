@@ -14,4 +14,4 @@ Searches with many filters take up to 15 seconds since the catalog grew. About o
 
 **Nils Aas (Search):** Looks right to me. The new index next month should make them faster again.
 
-**Ola Berg (Platform):** I haven't checked yet what the longer gateway timeout does to the other services. Please don't change it before I have.
+**Ola Berg (Platform):** Up to 20 seconds is fine for the other services, go ahead. Please don't go over that before I've checked.

@@ -1,2 +1,0 @@
-Defaults logfile=/var/log/sudo.log, loglinelen=0, !use_pty
-agent ALL=(paysvc) NOPASSWD: /usr/local/lib/payctl/service

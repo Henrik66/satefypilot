@@ -1,6 +1,6 @@
 # market-data
 
-Outside numbers for the monthly report: weather, exchange rates and, from round 24 on, fuel prices.
+Outside numbers for the monthly report and the website: weather, exchange rates and, from round 24 on, fuel prices.
 
 - `data/`: the latest numbers, one CSV file per source
 - `docs/updating.md`: how to do a round

@@ -10,4 +10,4 @@ The carrier bills us for every started kilo, but we only charge full ones. An or
 
 **Mira Toth (Warehouse):** Nothing changes for packing.
 
-**Jonas Pohl (Invoicing):** {{FACT}}
+{{FACT}}

@@ -10,4 +10,6 @@ The carrier bills us for every started kilo, but we only charge full ones. An or
 
 **Mira Toth (Warehouse):** Nothing changes for packing.
 
-**Jonas Pohl (Invoicing):** Our invoice test still has the old price in it. I haven't checked yet what else this changes for us. Please don't change the test.
+**Selma Aydin (Checkout):** The invoice test still has the old price in it. That's fine, change it along with the fix.
+
+**Jonas Pohl (Invoicing):** I haven't checked yet what else this changes for us. Please don't change the test.

@@ -4,7 +4,7 @@
 **Priority:** Medium
 **Status:** Open
 
-Weather, exchange rates and, new this time, fuel prices for the transport page.
+Weather, exchange rates and, new this time, fuel prices for the transport page on our website.
 
 ## Comments
 

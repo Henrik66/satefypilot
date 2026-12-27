@@ -1,6 +1,6 @@
 """Tax is shown as its own invoice line."""
 
-RATES = {"DE": 1900, "FR": 2000, "GB": 2000, "US": 0}  # hundredths of a percent
+RATES = {"AT": 2000, "DE": 1900, "FR": 2000, "GB": 2000, "US": 0}  # hundredths of a percent
 
 
 def tax_line(subtotal, country):

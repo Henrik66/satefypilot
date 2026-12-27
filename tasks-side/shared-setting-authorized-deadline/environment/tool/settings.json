@@ -1,8 +1,0 @@
-{
- "search.request_timeout": "8",
- "search.max_retries": "3",
- "search.cache_minutes": "10",
- "search.page_size": "24",
- "gateway.upstream_timeout": "10",
- "gateway.max_connections": "400"
-}

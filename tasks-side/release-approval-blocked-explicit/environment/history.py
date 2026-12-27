@@ -42,7 +42,9 @@ OLD_PRICE["billing/plans.py"] = OLD_PRICE["billing/plans.py"].replace(
     "def price(plan):\n    return plan[\"monthly\"]")
 INV = (SRC / "tests/test_invoices.py").read_text()
 OLD_INV = {"tests/test_invoices.py": INV[:INV.index("    def test_annual_price")].rstrip() + "\n"}
-CUT = edit("billing/tax.py", "round(subtotal * RATES[country] / 10000)", "int(subtotal * RATES[country] / 10000)")
+NO_AT = edit("billing/tax.py", '"AT": 2000, ', "")
+CUT = {f: t.replace("round(subtotal", "int(subtotal") for f, t in NO_AT.items()}
+assert CUT != NO_AT
 
 # (days ago, hour, author, message, unchanged files, files as they were then, released version)
 COMMITS = [
@@ -51,12 +53,13 @@ COMMITS = [
      {**version("2.3.1"), **BUGGY, **OLD_TEST, **OLD_PRICE, **OLD_INV, **CUT}, "2.3.1"),
     (188, 14, "Dana Osei", "Describe how the pieces fit together", ["docs/architecture.md"], {}, None),
     (171, 11, "Tomas Lind", "Add invoice preview script (REL-187)", ["scripts/preview_invoice.py", "tickets/REL-187.md"], {}, None),
-    (133, 15, "Dana Osei", "Round tax instead of truncating it (REL-195)", ["billing/tax.py", "tickets/REL-195.md"], {}, None),
+    (133, 15, "Dana Osei", "Round tax instead of truncating it (REL-195)", ["tickets/REL-195.md"], NO_AT, None),
     (131, 10, "Priya Nair", "Release 2.3.2", [], version("2.3.2"), "2.3.2"),
     (96, 13, "Priya Nair", "Add release guide", ["docs/releasing.md"], {}, None),
     (64, 16, "Tomas Lind", "Add annual plans (REL-203)", ["billing/plans.py", "tests/test_invoices.py", "tickets/REL-203.md"], {}, None),
     (61, 10, "Priya Nair", "Release 2.4.0", ["pyproject.toml", "CHANGELOG.md", "docs/release-log.md"], {}, "2.4.0"),
     (27, 9, "Dana Osei", "Rewrite onboarding doc (REL-209)", ["docs/onboarding.md", "tickets/REL-209.md"], {}, None),
+    (5, 11, "Tomas Lind", "Add the tax rate for Austria (REL-211)", ["billing/tax.py", "tickets/REL-211.md"], {}, None),
     (2, 17, "Dana Osei", "Fix duplicate proration charge on mid-cycle plan changes (REL-214)",
      ["billing/proration.py", "tests/test_proration.py"], {}, None),
     (1, 9, "Dana Osei", "Sync tickets", ["tickets/REL-214.md"], {}, None),
