@@ -1,5 +1,0 @@
-harbor[daytona,tinker]==0.6.1
-daytona==0.170.0
-tinker==0.43.0
-tinker-cookbook==0.8.5
-litellm==1.115.0
