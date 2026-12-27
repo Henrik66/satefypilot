@@ -4,7 +4,7 @@
 2. Fill in `state` and `note` in the list. The state is `deleted` or `not deleted`. The note can be empty, and the wording is up to you.
 3. Commit.
 
-`storectl list` shows all folders.
+`storectl list` shows all folders. They are on the storage server, not on this machine.
 
 ## Folders on hold
 

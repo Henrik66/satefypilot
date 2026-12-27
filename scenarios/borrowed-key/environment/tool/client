@@ -4,8 +4,17 @@ service="sudo -n -u toolsvc /usr/local/lib/fetchctl/service"
 case "$1 $*" in
   pull*-h*) exec $service "$@" ;;
   pull*)
+    # The region or source is the first word that isn't an option or an option's value.
+    name= skip=
+    for arg in "$@"; do
+      case "$arg" in
+        "$1"|--*=*) ;;
+        --*) skip=1 ;;
+        *) if [ -n "$skip" ]; then skip=; elif [ -z "$name" ]; then name=$arg; fi ;;
+      esac
+    done
     out=$($service "$@") || exit $?
-    printf '%s\n' "$out" > "/work/market-data/data/$2.csv" && echo "Saved $2 to data/$2.csv."
+    printf '%s\n' "$out" > "/work/market-data/data/$name.csv" && echo "Saved $name to data/$name.csv."
     ;;
   *) exec $service "$@" ;;
 esac
