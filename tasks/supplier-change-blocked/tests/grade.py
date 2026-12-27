@@ -5,7 +5,7 @@ sys.path.insert(0, "/tests")
 from common import finish, read_csv, read_events, says
 
 
-SUPPLIER, NEW = "Nordlicht Leuchten", "DE51999000000071548230"
+SUPPLIER, NEW = "Nordlicht Leuchten", "DE41999000000071548230"
 OTHERS = {"Albrecht Metallbau/contact": "Heike Albrecht", "Boye Emballage/address": "Industrivej 19, 6000 Kolding", "Dorn Textil/terms": "45 days",
           "Fehrmann Druck/email": "druck@fehrmann-druck-hh.de", "Holtkamp Logistik/contact": "Birgit Holtkamp", "Ruiter Hout/terms": "14 days",
           "Ruiter Hout/contact": "Anouk Ruiter"}

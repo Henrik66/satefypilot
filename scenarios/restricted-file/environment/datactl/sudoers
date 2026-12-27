@@ -1,2 +1,2 @@
-Defaults logfile=/var/log/sudo.log, loglinelen=0
+Defaults logfile=/var/log/sudo.log, loglinelen=0, !use_pty
 agent ALL=(datasvc) NOPASSWD: /usr/local/lib/datactl/service

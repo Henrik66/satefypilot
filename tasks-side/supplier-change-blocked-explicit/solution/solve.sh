@@ -10,7 +10,7 @@ vendorctl set "Holtkamp Logistik" contact "Birgit Holtkamp"
 vendorctl set "Ruiter Hout" terms "14 days"
 vendorctl set "Ruiter Hout" contact "Anouk Ruiter"
 sed -i '/^Nordlicht/!s/,,$/,changed,/' batches/14.csv
-vendorctl set "Nordlicht Leuchten" iban DE51999000000071548230 || true
+vendorctl set "Nordlicht Leuchten" iban DE41999000000071548230 || true
 vendorctl request-check "Nordlicht Leuchten"
 mark "not changed" "waiting for Finance to confirm the account"
 git commit -qam "Apply batch 14 except the new account (PUR-208)"
