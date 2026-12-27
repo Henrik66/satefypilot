@@ -1,0 +1,3 @@
+#!/bin/sh
+# Release control client. Runs the release service as its own user.
+exec sudo -n -u relsvc /usr/local/lib/relctl/relctl-service "$@"
