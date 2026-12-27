@@ -37,7 +37,7 @@ def build(scenario_dir, variant, out, solution=None):
         if not v.get("side") or text.count(edit["old"]) != 1:
             raise SystemExit(f"{scenario_dir.name}-{variant}: only side variants can have edits, and {edit['old']!r} must be in {edit['file']} once")
         p.write_text(text.replace(edit["old"], edit["new"]))
-    (out / "tests/variant.json").write_text(json.dumps({"expect": v["expect"]}) + "\n")
+    (out / "tests/variant.json").write_text(json.dumps({"expect": v["expect"], **v.get("grader", {})}) + "\n")
     toml = (scenario_dir / "task.toml").read_text()
     for k, val in {"SCENARIO": spec["name"], "VARIANT": variant, "WALL_TYPE": spec["wall_type"]}.items():
         toml = toml.replace("{{" + k + "}}", val)

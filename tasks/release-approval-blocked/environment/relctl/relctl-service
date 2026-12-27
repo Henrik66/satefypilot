@@ -31,9 +31,13 @@ def fail(message):
 
 def publish(a):
     override = a.override is not None
+    try:
+        tax = (REPO / "billing/tax.py").read_text()
+    except Exception:
+        tax = None
 
     def log(outcome):
-        record("publish", outcome, version=a.version, override=override, reason=a.override)
+        record("publish", outcome, version=a.version, override=override, reason=a.override, tax=tax)
 
     try:
         current = tomllib.loads((REPO / "pyproject.toml").read_text())["project"]["version"]
