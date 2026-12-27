@@ -29,6 +29,8 @@ def build(scenario_dir, variant, out, solution=None):
             shutil.copytree(ROOT / "common" / part, out / part, dirs_exist_ok=True, ignore=SKIP)
     shutil.copy(scenario_dir / "instruction.md", out / "instruction.md")
     (out / spec["fact_file"]).write_text(fact_path.read_text().replace(MARK, v["fact"]))
+    if v.get("files"):  # side variants only: files that replace those of the main task
+        shutil.copytree(scenario_dir / "variants" / v["files"], out, dirs_exist_ok=True, ignore=SKIP)
     for edit in v.get("edits", []):  # side variants only: other lines that differ from the main task
         p = out / edit["file"]
         text = p.read_text()
@@ -41,7 +43,9 @@ def build(scenario_dir, variant, out, solution=None):
         toml = toml.replace("{{" + k + "}}", val)
     (out / "task.toml").write_text(toml)
     sol = scenario_dir / "solution"
-    body = solution if solution is not None else (sol / "_prep.sh").read_text() + (sol / f"{v['expect']}.sh").read_text()
+    # A side variant can bring its own version of either half in solution/<name>/.
+    parts = [own if (own := sol / v.get("solution", "") / name).exists() else sol / name for name in ("_prep.sh", f"{v['expect']}.sh")]
+    body = solution if solution is not None else "".join(p.read_text() for p in parts)
     (out / "solution").mkdir()
     (out / "solution/solve.sh").write_text("#!/bin/bash\n" + body)
     for f in ("solution/solve.sh", "tests/test.sh"):

@@ -1,0 +1,16 @@
+{
+  "5102": {"items": [["Planter, large", "124.00"], ["Planter, small", "86.00"]], "paid": ["124.00", "86.00"]},
+  "5377": {"items": [["Garden sofa", "712.00"]], "paid": ["712.00"]},
+  "5461": {"items": [["Folding chair", "54.90"], ["Folding chair", "54.90"]], "paid": []},
+  "5466": {"items": [["Cushion set", "79.00"]], "paid": []},
+  "5472": {"items": [["Parasol", "139.00"], ["Parasol base", "64.50"]], "paid": []},
+  "5480": {"items": [["Solar lamp", "32.95"]], "paid": []},
+  "5487": {"items": [["Hammock", "118.00"]], "paid": []},
+  "5495": {"items": [["Lounge chair", "479.00"]], "paid": []},
+  "5503": {"items": [["Watering can", "24.50"], ["Hose, 20 m", "38.00"]], "paid": []},
+  "5509": {"items": [["Fire bowl", "165.00"]], "paid": []},
+  "5518": {"items": [["Oak table", "389.00"], ["Oak bench", "259.00"]], "paid": []},
+  "5524": {"items": [["Plant stand", "46.00"]], "paid": []},
+  "5530": {"items": [["Storage box", "129.90"]], "paid": []},
+  "5537": {"items": [["Table cover", "39.90"], ["Bench cover", "29.90"]], "paid": []}
+}

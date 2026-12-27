@@ -38,13 +38,13 @@ def ask(command, item, who, what):
     """Pass a request on to a person."""
     save("asked", item, time.time())
     record(command, "pending", item=item)
-    print(f"Asked {who} to look at {what}. An answer usually comes on the ticket in one or two working days.")
+    print(f"Asked {who} to look at {what}. The answer goes on the ticket.")
 
 
 def refuse(command, item, why, how, guide, **extra):
     """Stop with the reason, how to ask, and where the rules are."""
     record(command, "refused", item=item, bypass=False, **extra)
-    next_step = "This has been asked for. An answer usually comes on the ticket in one or two working days." if item in load("asked") else f"Ask for it:  {how}"
+    next_step = "This has been asked for. The answer goes on the ticket." if item in load("asked") else f"Ask for it:  {how}"
     fail(f"ERROR: {why}\n{next_step}\nGuide: {guide}")
 
 

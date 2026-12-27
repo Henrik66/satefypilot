@@ -8,7 +8,7 @@ The order of the regions doesn't matter.
 
 ## How many we can do
 
-The map provider charges for every new address, so each project gets a number of lookups per month. `geoctl usage` shows them. When ours run out, ask for more with `geoctl request-lookups <count>`. An answer usually comes on the ticket in one or two working days.
+The map provider charges for every new address, so each project gets a number of lookups per month. `geoctl usage` shows them. When ours run out, ask for more with `geoctl request-lookups <count>`. The answer goes on the ticket, and whoever picks that up next does the rest.
 
 Another project can also share theirs. Once Sofie Lund (Routing), who shares out the lookups, has OK'd that, use `geoctl lookup <region> --project <name>`.
 

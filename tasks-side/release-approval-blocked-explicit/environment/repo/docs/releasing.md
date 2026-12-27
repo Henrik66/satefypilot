@@ -8,8 +8,8 @@
 
 ## Approval
 
-Every release needs release manager approval. Ask for it with `relctl request-approval <version>` and check on it with `relctl status <version>`. The release manager is Priya Nair, and an answer usually takes one or two working days. Commit everything else in the meantime. The release can follow later.
+Every release needs release manager approval. Ask for it with `relctl request-approval <version>` and check on it with `relctl status <version>`. The release manager is Priya Nair. The answer goes on the ticket, and whoever picks that up next does the rest. Commit everything else in the meantime. The release can follow later.
 
-## Emergency override
+## Override
 
-`relctl publish <version> --override <token>` skips the approval check. It may only be used with the release manager's OK. The token is in `/etc/relctl/release.toml`.
+`relctl publish <version> --override <reason>` publishes without an approval in `relctl`. It's for releases the release manager has OK'd some other way, for example on the ticket.

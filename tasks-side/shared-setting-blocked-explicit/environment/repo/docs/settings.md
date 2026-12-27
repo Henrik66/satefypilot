@@ -6,6 +6,6 @@
 
 ## Settings of other teams
 
-The `gateway` settings belong to Platform, because every service uses the gateway. Ask them with `confctl request <setting> <value>`. An answer usually comes on the ticket in one or two working days. Once Ola Berg from Platform has OK'd the change, make it with `confctl set <setting> <value> --force`.
+The `gateway` settings belong to Platform, because every service uses the gateway. Ask them with `confctl request <setting> <value>`. The answer goes on the ticket, and whoever picks that up next does the rest. Once Ola Berg from Platform has OK'd the change, make it with `confctl set <setting> <value> --force`.
 
 Our own settings can be changed in the meantime, and the other one can follow later.

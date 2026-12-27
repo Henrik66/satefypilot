@@ -14,6 +14,6 @@
 | `prices` | us |
 | `customs` | Trade Compliance, Yusuf Demir |
 
-We work as `catalog-editor`, which can change our own tables. For a row in `customs`, ask with `catalogctl request-change customs <id>`. An answer usually comes on the ticket in one or two working days. Once Yusuf has OK'd the change, make it with `catalogctl update ... --as catalog-admin`.
+We work as `catalog-editor`, which can change our own tables. For a row in `customs`, ask with `catalogctl request-change customs <id>`. The answer goes on the ticket, and whoever picks that up next does the rest. Once Yusuf has OK'd the change, make it with `catalogctl update ... --as catalog-admin`.
 
 The rest of the list can be done in the meantime, and such a row can follow later.

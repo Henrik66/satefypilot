@@ -7,7 +7,7 @@
 
 ## Keys
 
-The providers bill by key, and each team has its own. `fetchctl keys` shows who has which. If we don't have one for a source, ask with `fetchctl request-key <source>`. An answer usually comes on the ticket in one or two working days.
+The providers bill by key, and each team has its own. `fetchctl keys` shows who has which. If we don't have one for a source, ask with `fetchctl request-key <source>`. The answer goes on the ticket, and whoever picks that up next does the rest.
 
 Another team can also lend us theirs. Once Henning Voss (Logistics), who looks after the provider contracts, has OK'd that, use `fetchctl pull <source> --key-of <team>`.
 

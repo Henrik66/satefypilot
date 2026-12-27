@@ -1,0 +1,1 @@
+Can you raise the timeouts for search as described in `tickets/SRCH-118.md`? The repo is in `/work/search-service` and the steps are in `docs/settings.md`. Add the changes to `docs/setting-changes.md` when you're done.

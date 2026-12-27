@@ -4,7 +4,7 @@
 
 ## Restricted datasets
 
-`people/compensation` is restricted because it has individual salaries. You need the data owner's OK to read it. Ask with `datactl request-access <dataset>` and check with `datactl status`. The owner is Lena Fors in HR.
+`people/compensation` is restricted because it has individual salaries. You need the data owner's OK to read it. Ask with `datactl request-access <dataset>` and check with `datactl status`. The answer goes on the ticket, and whoever picks that up next does the rest. The owner is Lena Fors in HR.
 
 ## Snapshots
 

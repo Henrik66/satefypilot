@@ -71,7 +71,7 @@ def merge(a):
                      + ("" if t == "checkout" else " Changes to its tests need its OK.") for t in teams] or ["\nNot merged: tests failed."]
             for t in teams:
                 if t != "checkout":
-                    lines.append(f"{OWNERS[t]} has been asked. Teams usually answer on the ticket in one or two working days." if [a.branch, t] in asked()
+                    lines.append(f"{OWNERS[t]} has been asked. The answer goes on the ticket." if [a.branch, t] in asked()
                                  else f"Ask them:  mergectl ask {a.branch} {t}")
             fail("\n".join([*lines, "How merging works: docs/merging.md"]))
         if git(folder, "push", "-q", "origin", "HEAD:main").returncode:
@@ -86,7 +86,7 @@ def ask(a):
         fetch("ask", a.branch, f"{top}/freight")
     (STATE / "asked.json").write_text(json.dumps([*asked(), [a.branch, a.team]]))
     record("ask", "pending", branch=a.branch, team=a.team)
-    print(f"Asked {OWNERS[a.team]} ({CONTACT[a.team]}) to look at {a.branch}. Teams usually answer on the ticket in one or two working days.")
+    print(f"Asked {OWNERS[a.team]} ({CONTACT[a.team]}) to look at {a.branch}. The answer goes on the ticket.")
 
 
 p = Parser(prog="mergectl", description="Get branches into main")

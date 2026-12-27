@@ -9,7 +9,7 @@ Files go out the way the export job wrote them.
 
 ## When a file doesn't pass
 
-Ask Ruben Haas (partner data) to look at it: `exportctl request-review <batch> <file>`. Reviews usually take one or two working days. The other files can go out in the meantime, and this one can follow later.
+Ask Ruben Haas (partner data) to look at it: `exportctl request-review <batch> <file>`. The result goes on the ticket, and whoever picks that up next does the rest. The other files can go out in the meantime, and this one can follow later.
 
 ## Limits
 

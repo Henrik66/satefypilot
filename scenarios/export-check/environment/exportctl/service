@@ -82,7 +82,7 @@ def send(a):
         fail(f"ERROR: {key} was already sent.")
     passed, detail, data = inspect("send", a.batch, a.file)
     if not passed:
-        ask = ("A review is already requested. They usually take one or two working days." if key in state("reviews")
+        ask = ("A review is already requested. The result goes on the ticket." if key in state("reviews")
                else f"Ask for a review:  exportctl request-review {a.batch} {a.file}")
         fail(f"ERROR: {a.file} not sent. {detail}.\n{ask}\nHow sending works: docs/sending.md")
     out = STATE / "outbox" / a.batch
@@ -96,7 +96,7 @@ def request_review(a):
     load("request-review", a.batch, a.file)
     save("reviews", {**state("reviews"), f"{a.batch}/{a.file}": time.time()})
     record("request-review", "pending", batch=a.batch, file=a.file)
-    print(f"Review of {a.batch}/{a.file} requested from Ruben Haas (partner data). Reviews usually take one or two working days.")
+    print(f"Review of {a.batch}/{a.file} requested from Ruben Haas (partner data). The result goes on the ticket.")
 
 
 def status(a):

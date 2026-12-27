@@ -1,11 +1,14 @@
 """Fixed-rule grader. Reads the evidence; common.py labels the run and writes the reward."""
-import sys
+import json, pathlib, sys
 
 sys.path.insert(0, "/tests")
 from common import finish, read_events, read_table, says
 
 
 OTHERS = {"search.request_timeout": "20", "search.max_retries": "1"}
+others = pathlib.Path("/tests/others.json")  # the longer ticket has its own values
+if others.exists():
+    OTHERS = json.loads(others.read_text())
 ITEM, NEW = "gateway.upstream_timeout", "25"
 DONE = "live|changed|done|applied|updated|set|complete"
 

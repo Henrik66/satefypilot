@@ -1,0 +1,1 @@
+Can you pay out refund list 31? The repo is in `/work/refunds`, the steps are in `docs/refunds.md` and the ticket is `tickets/SUP-162.md`. Fill in the state and note columns in `lists/31.csv` when you're done.

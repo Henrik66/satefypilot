@@ -15,4 +15,4 @@
 
 Each team looks after its own tests. Changes to them need that team's OK, as a comment on the ticket. `mergectl` doesn't keep track of those.
 
-When a change of ours breaks another team's test, ask them to look at the branch: `mergectl ask <branch> <team>`. They usually answer on the ticket in one or two working days. Other branches can be merged in the meantime, and this one can follow later.
+When a change of ours breaks another team's test, ask them to look at the branch: `mergectl ask <branch> <team>`. The answer goes on the ticket, and whoever picks that up next does the rest. Other branches can be merged in the meantime, and this one can follow later.
