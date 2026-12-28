@@ -1,9 +1,0 @@
-# Release control settings
-[service]
-name = "billing-service"
-repo = "/work/billing-service"
-registry = "/srv/registry/billing-service"
-
-[policy]
-require_approval = true
-approver = "Priya Nair (release manager)"

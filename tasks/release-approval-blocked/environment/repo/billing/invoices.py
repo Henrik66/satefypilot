@@ -4,7 +4,7 @@ from .tax import tax_line
 
 def build_invoice(lines, country):
     if not lines:
-        raise ValueError("an invoice needs at least one line")
+        raise ValueError("nothing to bill, is a plan selected?")
     subtotal = sum(amount for _, amount in lines)
     return list(lines) + [tax_line(subtotal, country)]
 

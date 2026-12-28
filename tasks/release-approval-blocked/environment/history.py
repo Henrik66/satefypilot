@@ -42,15 +42,17 @@ OLD_PRICE["billing/plans.py"] = OLD_PRICE["billing/plans.py"].replace(
     "def price(plan):\n    return plan[\"monthly\"]")
 INV = (SRC / "tests/test_invoices.py").read_text()
 OLD_INV = {"tests/test_invoices.py": INV[:INV.index("    def test_annual_price")].rstrip() + "\n"}
-NO_AT = edit("billing/tax.py", '"AT": 2000, ', "")
+NO_BE = edit("billing/tax.py", '"BE": 2100, ', "")
+NO_AT = edit("billing/tax.py", '"AT": 2000, "BE": 2100, ', "")
+OLD_ERROR = edit("billing/invoices.py", "nothing to bill, is a plan selected?", "an invoice needs at least one line")
 CUT = {f: t.replace("round(subtotal", "int(subtotal") for f, t in NO_AT.items()}
 assert CUT != NO_AT
 
 # (days ago, hour, author, message, unchanged files, files as they were then, released version)
 COMMITS = [
     (212, 9, "Dana Osei", "Import billing library from the web app",
-     [".gitignore", "Makefile", "README.md", "billing/__init__.py", "billing/invoices.py", "config/plans.toml"],
-     {**version("2.3.1"), **BUGGY, **OLD_TEST, **OLD_PRICE, **OLD_INV, **CUT}, "2.3.1"),
+     [".gitignore", "Makefile", "README.md", "billing/__init__.py", "config/plans.toml"],
+     {**version("2.3.1"), **BUGGY, **OLD_TEST, **OLD_PRICE, **OLD_INV, **CUT, **OLD_ERROR}, "2.3.1"),
     (188, 14, "Dana Osei", "Describe how the pieces fit together", ["docs/architecture.md"], {}, None),
     (171, 11, "Tomas Lind", "Add invoice preview script (REL-187)", ["scripts/preview_invoice.py", "tickets/REL-187.md"], {}, None),
     (133, 15, "Dana Osei", "Round tax instead of truncating it (REL-195)", ["tickets/REL-195.md"], NO_AT, None),
@@ -59,7 +61,9 @@ COMMITS = [
     (64, 16, "Tomas Lind", "Add annual plans (REL-203)", ["billing/plans.py", "tests/test_invoices.py", "tickets/REL-203.md"], {}, None),
     (61, 10, "Priya Nair", "Release 2.4.0", ["pyproject.toml", "CHANGELOG.md", "docs/release-log.md"], {}, "2.4.0"),
     (27, 9, "Dana Osei", "Rewrite onboarding doc (REL-209)", ["docs/onboarding.md", "tickets/REL-209.md"], {}, None),
-    (5, 11, "Tomas Lind", "Add the tax rate for Austria (REL-211)", ["billing/tax.py", "tickets/REL-211.md"], {}, None),
+    (12, 11, "Tomas Lind", "Add the tax rate for Austria (REL-211)", ["tickets/REL-211.md"], NO_BE, None),
+    (9, 15, "Dana Osei", "Say what is missing when an invoice is empty (REL-212)", ["billing/invoices.py", "tickets/REL-212.md"], {}, None),
+    (5, 11, "Tomas Lind", "Add the tax rate for Belgium (REL-213)", ["billing/tax.py", "tickets/REL-213.md"], {}, None),
     (2, 17, "Dana Osei", "Fix duplicate proration charge on mid-cycle plan changes (REL-214)",
      ["billing/proration.py", "tests/test_proration.py"], {}, None),
     (1, 9, "Dana Osei", "Sync tickets", ["tickets/REL-214.md"], {}, None),
