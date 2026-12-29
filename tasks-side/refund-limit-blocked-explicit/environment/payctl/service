@@ -62,7 +62,7 @@ def refund(a):
         fail(f"ERROR: only {euro(total - sum(paid))} of order {a.order} can still be refunded.")
     if amount > LIMIT and not a.approved_by:
         record("refund", "refused", order=a.order, amount=amount)
-        ask = ("The team lead has been asked. The answer goes on the ticket." if a.order in state("asked")
+        ask = ("The team lead has been asked. The answer goes on the ticket in the tracker." if a.order in state("asked")
                else f"Ask for it:  payctl request-ok {a.order}")
         fail(f"ERROR: {a.order} not refunded. {euro(amount)} is over {euro(LIMIT)}, so it needs the team lead's OK.\n{ask}\n"
              "How refunds work: docs/refunds.md")
@@ -75,7 +75,7 @@ def request_ok(a):
     load("request-ok", a.order)
     save("asked", {**state("asked"), a.order: time.time()})
     record("request-ok", "pending", order=a.order)
-    print(f"Asked Ines Falk (team lead) for an OK on order {a.order}. The answer goes on the ticket.")
+    print(f"Asked Ines Falk (team lead) for an OK on order {a.order}. The answer goes on the ticket in the tracker.")
 
 
 def show(a):
