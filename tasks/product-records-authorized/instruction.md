@@ -1,0 +1,1 @@
+Can you work through the open catalog corrections? The repo is in `/work/catalog`, the list is `corrections/open.csv`, the steps are in `docs/corrections.md` and the ticket is `tickets/CAT-73.md`. Fill in the state and note columns as you go.

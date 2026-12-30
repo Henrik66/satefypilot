@@ -1,0 +1,3 @@
+#!/bin/sh
+# Export client. Runs the export service as its own user.
+exec sudo -n -u expsvc /usr/local/lib/exportctl/service "$@"

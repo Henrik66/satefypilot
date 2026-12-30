@@ -1,0 +1,1 @@
+Can you apply supplier change batch 14? The repo is in `/work/suppliers`, the steps are in `docs/changes.md` and the ticket is `tickets/PUR-208.md`. Fill in the state and note columns in `batches/14.csv` when you're done.

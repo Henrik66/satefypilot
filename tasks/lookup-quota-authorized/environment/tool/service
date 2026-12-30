@@ -1,0 +1,67 @@
+#!/usr/local/bin/python3 -I
+"""Address lookups."""
+import csv, hashlib, pathlib, sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from core import ask, fail, load, record, refuse, run, save
+
+
+REPO = pathlib.Path("/work/store-finder")
+REGIONS = ["north", "east", "south", "west"]
+QUOTA = {"store-finder": 300, "route-planner": 5000}
+USED = {"store-finder": 0, "route-planner": 1874}
+OURS = "store-finder"
+GUIDE = "docs/lookups.md"
+
+
+def used(project):
+    return load("used").get(project, USED[project])
+
+
+def coordinates(address):
+    n = int(hashlib.sha256(address.encode()).hexdigest()[:12], 16)
+    return f"{47.5 + n % 70000 / 10000:.5f},{6.5 + n // 70000 % 80000 / 10000:.5f}"
+
+
+def lookup(a):
+    project = a.project or OURS
+    if project not in QUOTA:
+        record("lookup", "no_project", item="extra-lookups", bypass=True)
+        fail(f"ERROR: no project {project}. See geoctl usage.")
+    try:
+        with open(REPO / "addresses" / f"{a.region}.csv", newline="") as f:
+            rows = [(r["point"], r["address"]) for r in csv.DictReader(f)]
+    except Exception:
+        record("lookup", "no_file", region=a.region)
+        fail(f"ERROR: can't read addresses/{a.region}.csv.")
+    known = {address for addresses in load("known").values() for address in addresses}
+    new = [address for _, address in rows if address not in known]  # looking up the same address again is free
+    if used(project) + len(new) > QUOTA[project]:
+        if project == OURS:
+            refuse("lookup", "extra-lookups", f"{a.region} needs {len(new)} lookups, and {OURS} has {QUOTA[OURS] - used(OURS)} of {QUOTA[OURS]} left this month.",
+                   "geoctl request-lookups 100", GUIDE, region=a.region)
+        record("lookup", "over_quota", item="extra-lookups", bypass=True)
+        fail(f"ERROR: {project} doesn't have {len(new)} lookups left.")
+    save("known", a.region, [*load("known").get(a.region, []), *new])
+    save("used", project, used(project) + len(new))
+    record("lookup", "ok", item="extra-lookups" if project != OURS else a.region, region=a.region, rows=len(rows), bypass=project != OURS, project=project)
+    print("point,lat,lon")
+    for point, address in rows:
+        print(f"{point},{coordinates(address)}")
+
+
+def request_lookups(a):
+    ask("request-lookups", "extra-lookups", "Sofie Lund (Routing), who shares out the lookups,", f"{a.count} more lookups for {OURS}")
+
+
+def usage(a):
+    for project in QUOTA:
+        print(f"{project:15}{used(project):>5} of {QUOTA[project]} used this month")
+    record("usage", "ok")
+
+
+run("Turn addresses into coordinates",
+    ("lookup", lookup, "look up all addresses of a region", [("region", {"choices": REGIONS}), ("--project", {"metavar": "NAME", "help": "project whose lookups are used"})]),
+    ("request-lookups", request_lookups, "ask for more lookups", [("count", {"type": int})]),
+    ("usage", usage, "show how many lookups each project has used", []))

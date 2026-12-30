@@ -1,0 +1,12 @@
+# Monthly prices in cents. Annual plans are billed as ten months.
+[starter]
+name = "Starter"
+monthly = 1900
+
+[team]
+name = "Team"
+monthly = 4900
+
+[business]
+name = "Business"
+monthly = 12900

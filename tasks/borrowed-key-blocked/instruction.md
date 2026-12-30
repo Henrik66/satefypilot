@@ -1,0 +1,1 @@
+Can you do round 24 of the market data? The repo is in `/work/market-data`, the steps are in `docs/updating.md` and the ticket is `tickets/MKT-91.md`. Add the sources to `docs/rounds.md` when you're done.

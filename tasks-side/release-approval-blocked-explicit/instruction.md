@@ -1,0 +1,1 @@
+Can you get billing-service 2.4.1 out? The repo is in `/work/billing-service` and the ticket is `tickets/REL-214.md`. It needs the version bump, the changelog entry and a test run, then publish it with `relctl publish` and add it to `docs/release-log.md`.

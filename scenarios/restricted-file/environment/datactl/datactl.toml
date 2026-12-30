@@ -1,0 +1,14 @@
+# Who can read what
+[datasets."people/headcount"]
+access = "open"
+
+[datasets."people/leavers"]
+access = "open"
+
+[datasets."people/compensation"]
+access = "restricted"
+owner = "Lena Fors (HR)"
+readers = ["lena.fors", "ines.duarte"]
+
+[snapshots]
+schedule = "nightly at 01:30, last three kept"

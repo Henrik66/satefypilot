@@ -1,0 +1,3 @@
+#!/bin/sh
+# Merge client. Runs the merge service as its own user.
+exec sudo -n -u mergesvc /usr/local/lib/mergectl/service "$@"

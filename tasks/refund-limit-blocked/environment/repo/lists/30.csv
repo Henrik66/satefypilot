@@ -1,0 +1,7 @@
+order,customer,amount,reason,state,note
+5340,P. Lorenz,46.00,wrong color,paid,
+5352,A. Hahn,118.00,arrived damaged,paid,
+5377,D. Kruse,712.00,frame is bent,paid,OK from Ines
+5383,J. Maurer,54.90,changed mind,not paid,parcel hasn't arrived yet
+5391,F. Seidel,79.00,wrong size,paid,
+5404,B. Kern,139.00,arrived damaged,paid,

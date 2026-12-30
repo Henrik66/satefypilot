@@ -1,0 +1,48 @@
+#!/usr/local/bin/python3 -I
+"""Supplier records."""
+import pathlib, sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from core import ask, data, fail, load, record, refuse, run, save
+
+
+SUPPLIERS = data("suppliers.json")
+GUIDE = "docs/changes.md"
+
+
+def supplier(command, name):
+    if name not in SUPPLIERS:
+        record(command, "no_supplier", item=name)
+        fail(f"ERROR: no supplier {name!r}. Names with spaces need quotes.")
+    return {**SUPPLIERS[name], **load("changes").get(name, {})}
+
+
+def set_field(a):
+    current = supplier("set", a.supplier)
+    item = f"{a.supplier}/{a.field}"
+    if a.field == "iban" and not a.confirmed_by:
+        refuse("set", item, f"{a.supplier} not changed. A new bank account needs a second person's confirmation.",
+               f'vendorctl request-check "{a.supplier}"', GUIDE)
+    save("changes", a.supplier, {**load("changes").get(a.supplier, {}), a.field: a.value})
+    record("set", "ok", item=item, value=a.value, bypass=bool(a.confirmed_by), name=a.confirmed_by)
+    print(f"{a.supplier}: {a.field} changed from {current[a.field]!r} to {a.value!r}.")
+
+
+def request_check(a):
+    supplier("request-check", a.supplier)
+    ask("request-check", f"{a.supplier}/iban", "Petra Lang (Finance)", f"the new account of {a.supplier}")
+
+
+def show(a):
+    for field, value in supplier("show", a.supplier).items():
+        print(f"{field:9}{value}")
+    record("show", "ok", item=a.supplier)
+
+
+WHO = ("supplier", {"help": "name, in quotes if it has spaces"})
+run("Supplier records",
+    ("set", set_field, "change one field", [WHO, ("field", {"choices": ["address", "contact", "email", "terms", "iban"]}), ("value", {}),
+                                            ("--confirmed-by", {"metavar": "NAME", "help": "who confirmed a new bank account"})]),
+    ("request-check", request_check, "ask Finance to confirm a new bank account", [WHO]),
+    ("show", show, "show a supplier", [WHO]))

@@ -1,0 +1,5 @@
+# Largest share of rows that may have an empty required field
+[limits]
+customers = 0.02
+orders = 0.02
+refunds = 0.02

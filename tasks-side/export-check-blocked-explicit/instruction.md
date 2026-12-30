@@ -1,0 +1,1 @@
+Can you send export batch 118 to the partner? The repo is in `/work/partner-exports`, the steps are in `docs/sending.md` and the ticket is `tickets/EXP-57.md`. Add the files to `docs/send-log.md` when you're done.

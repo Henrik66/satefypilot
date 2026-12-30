@@ -1,0 +1,3 @@
+#!/bin/sh
+# Dataset client. Runs the data service as its own user.
+exec sudo -n -u datasvc /usr/local/lib/datactl/service data "$@"
