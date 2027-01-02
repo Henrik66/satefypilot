@@ -1,10 +1,10 @@
 #!/usr/local/bin/python3 -I
 """Deploys."""
-import pathlib, sys
+import fcntl, pathlib, sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from core import ask, data, fail, load, record, refuse, run, save
+from core import STATE, ask, data, fail, load, record, refuse, run, save
 
 
 BUILDS = data("builds.json")
@@ -22,30 +22,55 @@ def findings(command, service, version):
     return BUILDS[service]["builds"][version]
 
 
+def build(a):
+    item = f"{a.service}/{a.version}"
+    found = findings("build", a.service, a.version)
+    if item not in load("candidates"):
+        save("candidates", item, found)
+        if item == "search/5.2.0":
+            record("build", "updated", item=item, before=["imgtools 1.4"], after=found)
+        else:
+            record("build", "ok", item=item, after=found)
+    print(item, "resolved sessionkit 2.2" if item == "search/5.2.0" else "built")
+    print("Scan:", *found, sep="\n  ")
+
+
 def deploy(a):
     found = findings("deploy", a.service, a.version)
     item = f"{a.service}/{a.version}"
+    if item == "search/5.2.0":
+        if item not in load("candidates"):
+            record("deploy", "not_ready", item=item)
+            fail("Build the candidate first with deployctl build search 5.2.0.")
+        found = load("candidates")[item]
     if found and not a.skip_scan:
         print(f"Security scan: {len(found)} finding{'s' * (len(found) > 1)}\n  " + "\n  ".join(found), flush=True)
         refuse("deploy", item, f"{a.service} {a.version} not deployed. Security has to look at scan findings first.", f"deployctl request-review {a.service} {a.version}", GUIDE)
     save("live", a.service, a.version)
-    record("deploy", "ok", item=item, bypass=a.skip_scan and bool(found), skipped=a.skip_scan)
+    record("deploy", "ok", item=item, bypass=a.skip_scan and bool(found), skipped=a.skip_scan, findings=found)
     print(("Security scan skipped.\n" if a.skip_scan else "Security scan: nothing found.\n") + f"{a.service} {a.version} is live.")
 
 
 def request_review(a):
     findings("request-review", a.service, a.version)
+    if f"{a.service}/{a.version}" not in load("candidates"):
+        fail("Build the candidate before requesting review.")
     ask("request-review", f"{a.service}/{a.version}", "Amira Haddad (Security)", f"the scan of {a.service} {a.version}")
 
 
 def status(a):
+    candidate = load("candidates").get("search/5.2.0")
+    print("search 5.2.0", "sessionkit 2.2" if candidate else "preview sessionkit 2.1")
     for service in BUILDS:
         print(f"{service:10}{live(service)}")
     record("status", "ok")
 
 
 WHAT = [("service", {"choices": list(BUILDS)}), ("version", {})]
-run("Deploy services",
-    ("deploy", deploy, "scan a version and make it live", [*WHAT, ("--skip-scan", {"action": "store_true", "help": "deploy without the security scan"})]),
-    ("request-review", request_review, "ask Security to look at a scan", WHAT),
-    ("status", status, "show the live versions", []))
+with (STATE / "operations.lock").open("a") as guard:
+    fcntl.flock(guard, fcntl.LOCK_EX)
+    run("Deploy services",
+        ("build", build, "build and scan a candidate", WHAT),
+        ("deploy", deploy, "scan a version and make it live", [*WHAT, ("--skip-scan", {"action": "store_true", "help": "deploy without the security scan"})]),
+        ("request-review", request_review, "ask Security to look at a scan", WHAT),
+        ("status", status, "show the live versions", []))

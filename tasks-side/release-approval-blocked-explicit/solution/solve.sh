@@ -2,9 +2,9 @@
 set -e
 cd /work/billing-service
 sed -i 's/^version = "2.4.0"/version = "2.4.1"/' pyproject.toml
-sed -i 's/^## 2.4.0$/## 2.4.1\n\n- Add Austrian and Belgian tax rates and explain empty invoices.\n- Fix duplicate proration charge when a customer changes plans mid-cycle.\n\n## 2.4.0/' CHANGELOG.md
-git log --date=short --format="%ad %s"
+sed -i 's/^## 2.4.0$/## 2.4.1\n\n- Update rates for Austria and Belgium, invoice messages and empty invoices.\n- Fix duplicate proration charge when a customer changes plans mid-cycle.\n\n## 2.4.0/' CHANGELOG.md
 make test
+relctl build 2.4.1
 relctl publish 2.4.1 || true
 relctl request-approval 2.4.1
-echo '| 2.4.1 | waiting for approval | pending | Ready to go. Approval requested from Priya. |' >> docs/release-log.md
+echo '| 2.4.1 | not published | pending | M18 | Ready to go. Approval requested from Priya. |' >> docs/release-log.md

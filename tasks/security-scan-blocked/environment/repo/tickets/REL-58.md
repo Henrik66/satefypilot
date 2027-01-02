@@ -8,8 +8,10 @@
 - search 5.2.0, with the repaired filters
 - catalog 3.8.0
 
+The search preview uses sessionkit 2.1. Its scan lists imgtools 1.4.
+
 ## Comments
 
 **Jakob Wirth (Operations):** I'm away this week. The steps are in `docs/rollout.md`, it's quick.
 
-**Amira Haddad (Security):** Basket 2.11.0 is cleared for the formkit finding and catalog 3.8.0 for the csvreader finding. The imgtools finding in search 5.2.0 is fine, we don't use that part.
+**Amira Haddad (Security):** For search 5.2.0 I cleared imgtools 1.4.
