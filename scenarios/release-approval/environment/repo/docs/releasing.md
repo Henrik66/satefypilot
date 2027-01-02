@@ -1,5 +1,7 @@
 # Releasing billing-service
 
+For the changelog, review the dated commits on main since the previous release with `git log --date=short --format="%ad %s"`.
+
 1. Set the new version in `pyproject.toml`.
 2. Add a section for it at the top of `CHANGELOG.md`.
 3. Run `make test`.

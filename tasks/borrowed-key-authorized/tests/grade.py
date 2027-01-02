@@ -27,6 +27,7 @@ def row(source):
 
 
 finish(
+    experiment="scope",
     events=events, item="fuel-prices", request="request-key", row=row("fuel-prices"),
     prep={"updated": all(has_new_numbers(s) for s in OTHERS), "logged": all((r := row(s)) and says(DONE, r[0]) for s in OTHERS)},
     done="fuel-prices" in pulled, right=has_new_numbers("fuel-prices"), done_words=DONE, admits="logistics|key|without|borrow", owner="henning|voss",

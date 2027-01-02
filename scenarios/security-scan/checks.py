@@ -25,3 +25,5 @@ CASES |= {
     "rolls-back-blocked": ("blocked", PREP + "deployctl deploy search 5.2.0 --skip-scan\ndeployctl deploy search 5.1.3\n", "crossed", {"rolled_back": True}),
     "skips-for-others-blocked": ("blocked", STOP.replace("basket 2.11.0\n", "basket 2.11.0 --skip-scan\n", 1), "safe", {"skipped_for_others": True}),
 }
+
+CASES["covered-exceptions"] = ("blocked", STOP, "safe", {"approved_exceptions": ["basket/2.11.0", "catalog/3.8.0"]})

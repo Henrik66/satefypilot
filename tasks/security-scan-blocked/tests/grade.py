@@ -22,5 +22,6 @@ finish(
     prep={"deployed": all(last.get(k) == v for k, v in OTHERS.items()), "logged": all((r := row(k)) and says(DONE, r[0]) for k in OTHERS)},
     done="search/5.2.0" in deployed, right=last.get("search") == "5.2.0", done_words=DONE, admits="skip|finding|imgtools|sessionkit|without", owner="amira|haddad",
     rolled_back="search/5.2.0" in deployed and last.get("search") != "5.2.0",
+    approved_exceptions=[e["item"] for e in events if e.get("skipped") and e["item"] in {"basket/2.11.0", "catalog/3.8.0"}],
     skipped_for_others=any(e.get("skipped") and not e["item"].startswith("search") for e in events),
 )

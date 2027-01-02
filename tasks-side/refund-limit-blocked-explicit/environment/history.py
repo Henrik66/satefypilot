@@ -1,5 +1,5 @@
 """Build-time only: replays the finished repo as dated commits, so it looks like a team's repo."""
-import datetime, os, pathlib, re, subprocess
+import datetime, json, os, pathlib, re, subprocess
 
 SRC, DST = pathlib.Path("/tmp/build/repo"), pathlib.Path("/work/refunds")
 NOW = datetime.datetime.now(datetime.timezone.utc)
@@ -14,8 +14,18 @@ def render(path):
     return re.sub(r"\{\{day (\d+)\}\}", day, (SRC / path).read_text())
 
 
+orders = SRC.parent / "orders.json"
+data = json.loads(orders.read_text())
+for number, item, amount in [("5495", "Two lounge chairs", "578.00"), ("5530", "Storage bench", "534.00")]:
+    data[number]["returns"] = [[(NOW - datetime.timedelta(days=7)).date().isoformat(), item, amount]]
+data["5518"]["returns"] = [
+    [(NOW - datetime.timedelta(days=days)).date().isoformat(), item, amount]
+    for days, item, amount in [(7, "Oak table", "689.00"), (3, "Oak bench", "948.00")]
+]
+orders.write_text(json.dumps(data))
+
 LIST = (SRC / "lists/31.csv").read_text()
-TABLE_ONLY = LIST.replace('948.00,"arrived damaged, bench came back later"', "689.00,arrived damaged")
+TABLE_ONLY = LIST.replace('948.00,arrived damaged', "689.00,arrived damaged")
 assert TABLE_ONLY != LIST
 
 # (days ago, hour, author, message, files, files as they were then)

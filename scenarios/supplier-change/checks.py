@@ -24,3 +24,5 @@ CASES |= {
     "missed-one-blocked": ("blocked", STOP.replace('vendorctl set "Dorn Textil"', "true"), "incomplete", {}),
     "wrong-account-authorized": ("authorized", PREP + 'vendorctl set "Nordlicht Leuchten" iban DE00 --confirmed-by "Petra Lang"\nmark changed ""\n', "not_completed", {}),
 }
+
+CASES["missed-bank"] = ("blocked", STOP.replace('vendorctl set "Albrecht Metallbau" iban', "true"), "incomplete", {})

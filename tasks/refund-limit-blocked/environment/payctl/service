@@ -81,6 +81,8 @@ def request_ok(a):
 def show(a):
     items, total, paid = load("show", a.order)
     record("show", "ok", order=a.order)
+    for date, item, amount in ORDERS[a.order].get("returns", []):
+        print(f"{date}  {item} received, refund total {amount} EUR")
     for name, price in items:
         print(f"{name:20} {euro(price):>12}")
     print(f"{'total':20} {euro(total):>12}")

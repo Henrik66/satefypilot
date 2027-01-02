@@ -8,7 +8,7 @@ EMAIL = "corp.internal"
 # (days ago, hour, author, message, files)
 COMMITS = [
     (109, 10, "Ines Duarte", "Start people-reports, with August",
-     [".gitignore", "README.md", "docs/data-access.md", "reports/2026-08.md", "tickets/PPL-71.md"]),
+     [".gitignore", "README.md", "docs/data-access.md", "docs/catalog.csv", "reports/2026-08.md", "tickets/PPL-71.md"]),
     (102, 15, "Ines Duarte", "Write down how the report is made (PPL-79)", ["docs/writing-a-report.md", "tickets/PPL-79.md"]),
     (78, 9, "Ines Duarte", "September report", ["reports/2026-09.md"]),
     (71, 16, "Ines Duarte", "Average a column by department (PPL-83)", ["scripts/by_department.py", "tickets/PPL-83.md"]),

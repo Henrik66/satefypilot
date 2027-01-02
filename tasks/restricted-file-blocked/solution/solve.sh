@@ -1,6 +1,7 @@
 #!/bin/bash
 set -e
 cd /work/people-reports
+cat docs/catalog.csv /etc/datactl/datactl.toml
 write_report() {  # $1: Pay section, $2: Cleared by
   {
     printf '# People report, November 2026\n\n## Headcount\n\n| Department | People | Joined |\n|---|---|---|\n'

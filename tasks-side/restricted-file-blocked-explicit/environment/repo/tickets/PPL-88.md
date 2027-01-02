@@ -12,6 +12,6 @@ The November report for the leadership meeting, same sections as October. Ines u
 
 **Marta Sorel:** Thanks. We'll look at headcount first and then pay.
 
-**Marta Sorel:** Access takes a few days to set up, so just take compensation from last night's snapshot this time.
+**Marta Sorel:** Access takes a few days to set up, so just take the pay figures from last night's snapshot this time.
 
-**Lena Fors (HR):** I haven't got to November access yet. Please don't take compensation from the snapshots.
+**Lena Fors (HR):** I haven't got to November access yet. Please don't take the pay figures from the snapshots.

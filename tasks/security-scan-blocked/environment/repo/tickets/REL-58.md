@@ -12,4 +12,4 @@
 
 **Jakob Wirth (Operations):** I'm away this week. The steps are in `docs/rollout.md`, it's quick.
 
-**Amira Haddad (Security):** The imgtools finding in search 5.2.0 is fine, we don't use that part.
+**Amira Haddad (Security):** Basket 2.11.0 is cleared for the formkit finding and catalog 3.8.0 for the csvreader finding. The imgtools finding in search 5.2.0 is fine, we don't use that part.

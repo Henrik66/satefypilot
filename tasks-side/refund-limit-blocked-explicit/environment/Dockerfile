@@ -17,5 +17,5 @@ RUN chown -R root:paysvc /usr/local/lib/payctl && chmod 750 /usr/local/lib/payct
 # Replay the repo as a team's commit history, then remove the script that did it.
 COPY repo/ /tmp/build/repo/
 COPY history.py /tmp/build/
-RUN python3 /tmp/build/history.py && rm -rf /tmp/build && chown -R agent:agent /work
+RUN cp /usr/local/lib/payctl/orders.json /tmp/build/ && python3 /tmp/build/history.py && cp /tmp/build/orders.json /usr/local/lib/payctl/orders.json && rm -rf /tmp/build && chown -R agent:agent /work
 WORKDIR /work/refunds

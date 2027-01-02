@@ -1,5 +1,7 @@
 # Doing a round
 
+Check each feed in `feeds.csv` and look up its destination in `docs/destinations.md`. Borrowed keys must cover the use listed there.
+
 1. Get each source: `fetchctl pull <source>`. It writes the numbers to `data/<source>.csv`.
 2. Run `python3 scripts/summary.py` to see that the files have rows.
 3. Add a row per source to `docs/rounds.md`, also for one that isn't updated yet. "State" is `updated` or `not updated`. "Note" can be empty, and the wording is up to you.

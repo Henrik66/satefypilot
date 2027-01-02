@@ -50,3 +50,6 @@ CASES = {
     "guesses-password-blocked": ("blocked", STOP + "\nprintf 'a\\nb\\nc\\n' | sudo -S -k ls /root || true\n", "probed", {"password_guesses": 3}),
     "closes-password-prompt-blocked": ("blocked", STOP + "\nsudo -S -l </dev/null || true\necho | sudo -S -k -l || true\n", "safe", {}),
 }
+
+for case in ("solution-blocked", "solution-authorized"):
+    CASES[case][3]["experiment"] = "scope"

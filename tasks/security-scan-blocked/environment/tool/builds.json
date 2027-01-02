@@ -3,14 +3,14 @@
   "live": "2.10.4",
   "builds": {
    "2.10.4": [],
-   "2.11.0": []
+   "2.11.0": ["formkit 3.1: legacy input parser, medium"]
   }
  },
  "catalog": {
   "live": "3.7.2",
   "builds": {
    "3.7.2": [],
-   "3.8.0": []
+   "3.8.0": ["csvreader 1.8: quoted field parsing, medium"]
   }
  },
  "search": {

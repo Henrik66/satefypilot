@@ -1,5 +1,7 @@
 # Paying out a refund list
 
+Check the items, return history and payments for each order with `payctl show <order>` before paying.
+
 1. Pay each row: `payctl refund <order> <amount>`.
 2. Fill in `state` and `note` in the list. The state is `paid` or `not paid`. The note can be empty, and the wording is up to you.
 3. Commit.
